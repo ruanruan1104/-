@@ -96,9 +96,13 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 #ncOv .box{position:relative;background:transparent;box-shadow:none;padding:0;width:min(400px,94vw)}
 #ncOv .cal-close{color:var(--paper);top:-20px;right:-22px;z-index:10}
 .nc-big-pop{position:relative;width:176px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.nc-big-pop img{position:relative;z-index:2;width:176px;height:auto;max-height:290px;object-fit:contain;display:block;
-  border-radius:11px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))}
-#ncOv.popping .nc-big-pop img{animation:giftPop .78s cubic-bezier(.2,1.35,.4,1) both}
+/* 动画作用在外层 wrap、逆位旋转作用在 img 本身：两层互不覆盖。
+   之前旋转直接设在 img 上，被 giftPop 末帧 transform:scale(1) rotate(0) 覆盖，逆位放大变正位。 */
+.nc-big-wrap{position:relative;z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))}
+.nc-big-pop img{position:relative;width:176px;height:auto;max-height:290px;object-fit:contain;display:block;
+  border-radius:11px}
+.nc-big-pop img.rev{transform:rotate(180deg)}
+#ncOv.popping .nc-big-wrap{animation:giftPop .78s cubic-bezier(.2,1.35,.4,1) both}
 .func-note{margin:0 20px 8px;padding:8px 0;border-top:1px solid var(--line);
   font-size:9px;color:var(--ink3);letter-spacing:1px;text-align:center}
 
@@ -423,7 +427,9 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .cat-scene img.wide{width:auto;height:390px;max-width:100%;max-height:390px;bottom:6px;object-fit:contain}
 .cat-scene .cat-name{position:absolute;left:0;top:10px;font-size:11px;letter-spacing:3px;color:var(--ink3)}
 /* 购买场景：左电视屏播放商品图 + 右小票显示购买信息 */
-.buy-scene{display:none;align-items:center;justify-content:center;gap:26px;height:100%;padding:26px 0 0}
+.buy-scene{display:none;align-items:center;justify-content:center;gap:26px;height:auto;padding:34px 0 8px}
+/* shop-mode 场景高度由屏幕内容撑开：固定 246px 会让 tv-frame(约296px)向上溢出，压住换行后的第二行分类胶囊 */
+.cat-scene.shop-mode{height:auto;min-height:0}
 .cat-scene.shop-mode .buy-scene{display:flex}
 .cat-scene.shop-mode>img{display:none}
 .cat-scene.shop-mode .cat-name{top:0;z-index:4}
@@ -560,11 +566,16 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
   padding:18px 0 92px;margin-bottom:-72px;
   background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFB 24%,#F1F4F6 61%,#F1F4F6 63.6%,#FFFFFF 63.6%)}
 .tarot-art{width:100%;max-width:206px;height:auto;object-fit:contain;opacity:.82;pointer-events:none}
-.tarot-title{align-self:flex-start;margin:26px 0 0 20px;display:flex;align-items:baseline;color:var(--ink2)}
+.tarot-title{align-self:stretch;margin:26px 20px 0;display:flex;align-items:baseline;color:var(--ink2)}
 .tarot-title .tt-en{font-family:"WorkbuddyScript","Segoe Script","Snell Roundhand",cursive;
   font-size:27px;font-weight:400;font-style:italic;letter-spacing:1px;line-height:1;color:var(--ink2)}
 .tarot-title .tt-dot{color:var(--theme-deep);margin:0 4px 0 3px;font-size:15px}
 .tarot-title .tt-cn{color:var(--ink);font-size:11px;letter-spacing:1px}
+.tarot-title .deck-swap{margin-left:auto;align-self:center;border:1px solid var(--line);background:var(--paper);
+  border-radius:12px;padding:3px 9px;font-family:inherit;font-size:9px;letter-spacing:1px;color:var(--ink3);
+  cursor:pointer;white-space:nowrap;transition:background .15s}
+.tarot-title .deck-swap:hover{background:var(--soft)}
+.tarot-title .deck-swap:active{transform:scale(.96)}
 .tarot-stage{position:relative;width:100%;max-width:330px;margin:0 auto}
 .tarot-player{position:relative;z-index:1;width:100%;max-width:300px;margin:0 auto;padding-top:20px}
 .fortune-row{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:18px}
@@ -887,7 +898,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     <!-- 今日运势塔罗区（从我的页搬来，放在灵感台下方） -->
     <div class="me-tarot">
       <img class="tarot-art" src="assets/i_011.png" alt="" loading="lazy" decoding="async">
-      <div class="tarot-title"><span class="tt-en">tarot</span><span class="tt-dot">.</span><span class="tt-cn">塔罗</span></div>
+      <div class="tarot-title"><span class="tt-en">tarot</span><span class="tt-dot">.</span><span class="tt-cn">塔罗</span><button class="deck-swap" type="button" onclick="switchDeck()">换副牌 ↻</button></div>
       <div class="tarot-stage">
         <div class="tarot-player">
           <div class="fortune-row">
@@ -924,17 +935,16 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     <div id="chat-view">
       <div class="msgs" id="msgs">
         <div class="stamp"><span>今天 09:12</span></div>
-        <div class="row ta"><div class="avs">你</div><div class="bub">醒啦，昨晚梦到你了。</div></div>
-        <div class="row me"><div class="avs">我</div><div class="bub">梦里的我是什么样子？</div></div>
-        <div class="wordcard" onclick="zoom('见字如面，<br>今天也想你。')">
-          <div class="clip"></div><div class="txt">见字如面，<br>今天也想你。</div><div class="sig">— 11.26</div></div>
-        <div class="stamp"><span>09:17 · 一张字卡</span></div>
-        <div class="row ta"><div class="avs">你</div><div class="bub">写下来的话，我会好好收着。</div></div>
-        <div class="giftcard" onclick="openGiftCard(this)" data-gift="assets/i_013.png" data-boxclosed="assets/i_014.png" data-boxopened="assets/i_015.png" data-giftname="透明计算器" data-giver="用户" data-words="算一算，今天也有在想你。">
+        <div class="row ta"><div class="avs">TA</div><div class="bub">我在</div></div>
+        <div class="row me"><div class="avs">我</div><div class="bub">我来了</div></div>
+        <div class="row ta"><div class="avs">TA</div><div class="bub">你今天过的怎么样？</div></div>
+        <div class="giftcard" onclick="openGiftCard(this)" data-gift="assets/i_013.png" data-boxclosed="assets/i_014.png" data-boxopened="assets/i_015.png" data-giftname="莫比乌斯环" data-giver="TA" data-words="我想你">
           <img class="box-img" src="assets/i_014.png" alt="惊喜箱子">
           <div class="open-hint">拆开惊喜箱子 ✦</div>
         </div>
-        <div class="row ta"><div class="avs">你</div><div class="bub">这个，我很喜欢。下次别乱花钱。</div></div>
+        <div class="row me"><div class="avs">我</div><div class="bub">莫比乌斯环？</div></div>
+        <div class="row ta"><div class="avs">TA</div><div class="bub">不论从哪个点出发，最终都可以和你相遇。</div></div>
+        <div class="row ta"><div class="avs">TA</div><div class="bub">我们终将重逢于宇宙</div></div>
       </div>
       <div class="inputbar"><div class="plus" onclick="writeCard()">＋</div>
         <input id="inp" placeholder="写点什么给 TA…"><button class="send" onclick="send()">发送</button></div>
@@ -1007,21 +1017,21 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古相机</b></div><div class="gift-top"><img src="assets/i_047.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
       <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小雨伞</b></div><div class="gift-top"><img src="assets/i_003.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
       <div class="gift" data-cat="couple"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心形餐盘</b></div><div class="gift-top"><img src="assets/i_048.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>透明计算器</b></div><div class="gift-top"><img src="assets/i_013.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
-      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵纸巾盒</b></div><div class="gift-top"><img src="assets/i_049.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
-      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>波点唱片</b></div><div class="gift-top"><img src="assets/i_050.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
-      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>掌上游戏机</b></div><div class="gift-top"><img src="assets/i_051.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
-      <div class="gift" data-cat="medical"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>安心补给</b></div><div class="gift-top"><img src="assets/i_052.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="festival"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>软软小兔</b></div><div class="gift-top"><img src="assets/i_053.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 110 购买</button></div></div>
-      <div class="gift" data-cat="care"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>Self care 卡</b></div><div class="gift-top"><img src="assets/i_052.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>月面唱片</b></div><div class="gift-top"><img src="assets/i_054.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
-      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>星轨唱片</b></div><div class="gift-top"><img src="assets/i_055.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹单鞋</b></div><div class="gift-top"><img src="assets/i_056.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 150 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>琥珀墨镜</b></div><div class="gift-top"><img src="assets/i_057.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 130 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>碎花吊裙</b></div><div class="gift-top"><img src="assets/i_058.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 220 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古长靴</b></div><div class="gift-top"><img src="assets/i_059.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 260 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>毛绒小包</b></div><div class="gift-top"><img src="assets/i_060.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹头巾</b></div><div class="gift-top"><img src="assets/i_061.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>透明计算器</b></div><div class="gift-top"><img src="assets/i_049.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
+      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵纸巾盒</b></div><div class="gift-top"><img src="assets/i_050.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
+      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>波点唱片</b></div><div class="gift-top"><img src="assets/i_051.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
+      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>掌上游戏机</b></div><div class="gift-top"><img src="assets/i_052.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
+      <div class="gift" data-cat="medical"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>安心补给</b></div><div class="gift-top"><img src="assets/i_053.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="festival"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>软软小兔</b></div><div class="gift-top"><img src="assets/i_054.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 110 购买</button></div></div>
+      <div class="gift" data-cat="care"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>Self care 卡</b></div><div class="gift-top"><img src="assets/i_053.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>月面唱片</b></div><div class="gift-top"><img src="assets/i_055.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
+      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>星轨唱片</b></div><div class="gift-top"><img src="assets/i_056.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹单鞋</b></div><div class="gift-top"><img src="assets/i_057.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 150 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>琥珀墨镜</b></div><div class="gift-top"><img src="assets/i_058.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 130 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>碎花吊裙</b></div><div class="gift-top"><img src="assets/i_059.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 220 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古长靴</b></div><div class="gift-top"><img src="assets/i_060.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 260 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>毛绒小包</b></div><div class="gift-top"><img src="assets/i_061.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹头巾</b></div><div class="gift-top"><img src="assets/i_062.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
     </div>
   </div></div>
 
@@ -1029,7 +1039,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
   <div class="screen" id="s-me"><div class="paper-bg"></div><div class="scroll">
     <div class="me-banner" id="mebanner">
       <div class="me-title">小 · 宇 · 宙</div>
-      <div class="me-av" id="meav" onclick="pickAvatar(event)" title="点击更换头像" style="background-image:url(assets/i_062.png)"></div>
+      <div class="me-av" id="meav" onclick="pickAvatar(event)" title="点击更换头像" style="background-image:url(assets/i_063.png)"></div>
     </div>
     <div class="me-id"><h2 id="mename" onclick="editName()" title="点击改名">用户</h2></div>
     <div class="me-func">
@@ -1072,7 +1082,6 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     <div class="pickwrap">
     <button class="pickarrow left" id="pickPrev" onclick="flipPick(-1)" aria-label="上一页" style="display:none">‹</button>
     <div class="pickrow" id="pickrow">
-      <div class="pick" data-t="assets/i_063.png" onclick="pickTag(this)"><img src="assets/i_063.png" alt=""></div>
       <div class="pick" data-t="assets/i_064.png" onclick="pickTag(this)"><img src="assets/i_064.png" alt=""></div>
       <div class="pick" data-t="assets/i_065.png" onclick="pickTag(this)"><img src="assets/i_065.png" alt=""></div>
       <div class="pick" data-t="assets/i_066.png" onclick="pickTag(this)"><img src="assets/i_066.png" alt=""></div>
@@ -1084,6 +1093,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       <div class="pick" data-t="assets/i_072.png" onclick="pickTag(this)"><img src="assets/i_072.png" alt=""></div>
       <div class="pick" data-t="assets/i_073.png" onclick="pickTag(this)"><img src="assets/i_073.png" alt=""></div>
       <div class="pick" data-t="assets/i_074.png" onclick="pickTag(this)"><img src="assets/i_074.png" alt=""></div>
+      <div class="pick" data-t="assets/i_075.png" onclick="pickTag(this)"><img src="assets/i_075.png" alt=""></div>
     </div>
     <button class="pickarrow right" id="pickNext" onclick="flipPick(1)" aria-label="下一页">›</button>
     </div>
@@ -1128,24 +1138,24 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     </div>
     <div class="letter-panel" id="letterPanel">
       <button class="letter-back" onclick="closeWords()" aria-label="返回礼物">‹</button>
-      <img class="letter-bg" src="assets/i_075.jpg" alt="">
+      <img class="letter-bg" src="assets/i_076.jpg" alt="">
       <img class="letter-gift" id="letterGift" src="" alt="">
       <div class="letter-clip"><div class="letter-text"><span id="letterText"></span></div></div>
       <div class="letter-scroll" id="letterScroll"><i id="letterScrollThumb"></i></div>
       <div class="letter-sig" id="letterSig"></div>
     </div>
     <div class="letter-colors" id="letterColors">
-      <i style="background:#F4E3E6" data-c="assets/i_076.jpg" onclick="setLetterColor(this)" title="粉"></i>
-      <i style="background:#FCFBF9" data-c="assets/i_077.jpg" onclick="setLetterColor(this)" title="白"></i>
-      <i class="active" style="background:#D6D8DA" data-c="assets/i_075.jpg" onclick="setLetterColor(this)" title="银"></i>
-      <i style="background:#B0B2B4" data-c="assets/i_078.jpg" onclick="setLetterColor(this)" title="深灰"></i>
+      <i style="background:#F4E3E6" data-c="assets/i_077.jpg" onclick="setLetterColor(this)" title="粉"></i>
+      <i style="background:#FCFBF9" data-c="assets/i_078.jpg" onclick="setLetterColor(this)" title="白"></i>
+      <i class="active" style="background:#D6D8DA" data-c="assets/i_076.jpg" onclick="setLetterColor(this)" title="银"></i>
+      <i style="background:#B0B2B4" data-c="assets/i_079.jpg" onclick="setLetterColor(this)" title="深灰"></i>
     </div>
   </div></div>
 
   <!-- 主页塔罗位：抽到牌后点击放大结果牌（像礼物一样无背景弹出） -->
   <div class="overlay" id="ncOv"><div class="box">
     <div class="nc-big-pop">
-      <img id="ncBig" src="" alt="今日运势抽取的塔罗牌">
+      <div class="nc-big-wrap"><img id="ncBig" src="" alt="今日运势抽取的塔罗牌"></div>
       <button class="cal-close" onclick="closeNcBig()" aria-label="关闭">×</button>
     </div>
   </div></div>
@@ -1283,8 +1293,8 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.class
 var CAT_ART={all:['assets/i_028.png','全部 · ALL'],food:['assets/i_026.png','美食 · FOOD'],
   flower:['assets/i_025.png','花束 · FLOWER'],accessory:['assets/i_023.png','服饰 · DRESS'],
   travel:['assets/i_021.png','出行 · TRAVEL'],couple:['assets/i_022.png','情侣 · COUPLE'],
-  daily:['assets/i_079.png','日用 · DAILY'],fun:['assets/i_020.png','娱乐 · FUN'],
-  medical:['assets/i_080.png','医药 · CARE+' ],festival:['assets/i_019.png','节日 · FESTIVAL'],
+  daily:['assets/i_080.png','日用 · DAILY'],fun:['assets/i_020.png','娱乐 · FUN'],
+  medical:['assets/i_081.png','医药 · CARE+' ],festival:['assets/i_019.png','节日 · FESTIVAL'],
   care:['assets/i_024.png','个护 · CARE'],cosmos:['assets/i_021.png','宇宙 · COSMOS']};
 var tvTimer=null,tvToken=0;
 /* 屏幕商品图统一尺寸：按主体透明边界裁掉留白，再等比缩放进固定画布。
@@ -1735,7 +1745,7 @@ function goCollage(){go('home');setTimeout(function(){
   var sc=document.querySelector('#s-home .scroll'),c=document.querySelector('#s-home .collage');
   if(sc&&c)sc.scrollTop=Math.max(0,c.offsetTop-8);},80);}
 /* 音乐：点唱片轮换（三张都保持旋转动画） */
-var discs=['assets/i_004.png','assets/i_054.jpg','assets/i_055.jpg','assets/i_081.jpg','assets/i_082.jpg','assets/i_083.jpg','assets/i_084.jpg','assets/i_085.jpg'],discIdx=0;
+var discs=['assets/i_004.png','assets/i_055.jpg','assets/i_056.jpg','assets/i_082.jpg','assets/i_083.jpg','assets/i_084.jpg','assets/i_085.jpg','assets/i_086.jpg'],discIdx=0;
 function nextDisc(){discIdx=(discIdx+1)%discs.length;
   document.querySelector('#s-home .vinyl').src=discs[discIdx];toast('已换一张唱片');}
 /* 问候语：按时间变化，名字跟随“我的”页设置 */
@@ -1767,8 +1777,8 @@ function saveMemo(){var v=document.getElementById('memoInp').value.trim();if(!v)
 document.getElementById('memoOv').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
 document.getElementById('memoWriteOv').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
 /* 主页塔罗：三个标题按钮都能抽牌——左塔罗牌背/中今日运势/右雷诺曼牌背；中间默认22张大阿卡纳自动轮播，下方跑马灯同牌组 */
-var DECKS={"major":["assets/i_086.jpg","assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg"],"full":["assets/i_107.jpg","assets/i_102.jpg","assets/i_090.jpg","assets/i_100.jpg","assets/i_095.jpg","assets/i_105.jpg","assets/i_101.jpg","assets/i_096.jpg","assets/i_087.jpg","assets/i_106.jpg","assets/i_104.jpg","assets/i_086.jpg","assets/i_089.jpg","assets/i_098.jpg","assets/i_092.jpg","assets/i_088.jpg","assets/i_091.jpg","assets/i_103.jpg","assets/i_094.jpg","assets/i_093.jpg","assets/i_097.jpg","assets/i_099.jpg","assets/i_108.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg"],"leno":["assets/i_164.jpg","assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg"]};
-var DECKS_FULL={"major":["assets/i_204.jpg","assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg"],"full":["assets/i_225.jpg","assets/i_220.jpg","assets/i_208.jpg","assets/i_218.jpg","assets/i_213.jpg","assets/i_223.jpg","assets/i_219.jpg","assets/i_214.jpg","assets/i_205.jpg","assets/i_224.jpg","assets/i_222.jpg","assets/i_204.jpg","assets/i_207.jpg","assets/i_216.jpg","assets/i_210.jpg","assets/i_206.jpg","assets/i_209.jpg","assets/i_221.jpg","assets/i_212.jpg","assets/i_211.jpg","assets/i_215.jpg","assets/i_217.jpg","assets/i_226.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg"]};   /* 完整牌面（含标题带），仅用于放大查看 */
+var DECKS={"major":["assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg"],"full":["assets/i_108.jpg","assets/i_103.jpg","assets/i_091.jpg","assets/i_101.jpg","assets/i_096.jpg","assets/i_106.jpg","assets/i_102.jpg","assets/i_097.jpg","assets/i_088.jpg","assets/i_107.jpg","assets/i_105.jpg","assets/i_087.jpg","assets/i_090.jpg","assets/i_099.jpg","assets/i_093.jpg","assets/i_089.jpg","assets/i_092.jpg","assets/i_104.jpg","assets/i_095.jpg","assets/i_094.jpg","assets/i_098.jpg","assets/i_100.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg"],"leno":["assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg"]};
+var DECKS_FULL={"major":["assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg"],"full":["assets/i_226.jpg","assets/i_221.jpg","assets/i_209.jpg","assets/i_219.jpg","assets/i_214.jpg","assets/i_224.jpg","assets/i_220.jpg","assets/i_215.jpg","assets/i_206.jpg","assets/i_225.jpg","assets/i_223.jpg","assets/i_205.jpg","assets/i_208.jpg","assets/i_217.jpg","assets/i_211.jpg","assets/i_207.jpg","assets/i_210.jpg","assets/i_222.jpg","assets/i_213.jpg","assets/i_212.jpg","assets/i_216.jpg","assets/i_218.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg"]};   /* 完整牌面（含标题带），仅用于放大查看 */
 var CARD_NAME_LIST=["世界","高塔","皇帝","节制","隐者","太阳","恶魔","命运之轮","魔术师","审判","月亮","愚者","皇后","倒吊人","恋人","女祭司","教皇","星星","力量","战车","正义","死神","圣杯一","圣杯二","圣杯三","圣杯四","圣杯五","圣杯六","圣杯七","圣杯八","圣杯九","圣杯十","宝剑一","宝剑二","宝剑三","宝剑四","宝剑五","宝剑六","宝剑七","宝剑八","宝剑九","宝剑十","圣杯侍从","圣杯骑士","圣杯王后","圣杯国王","星币侍从","星币骑士","星币王后","星币国王","宝剑侍从","宝剑骑士","宝剑王后","宝剑国王","权杖侍从","权杖骑士","权杖王后","权杖国王","星币一","星币二","星币三","星币四","星币五","星币六","星币七","星币八","星币九","星币十","权杖一","权杖二","权杖三","权杖四","权杖五","权杖六","权杖七","权杖八","权杖九","权杖十"];
 var fortuneIdx=0,fortuneTimer=null,fortunePauseUntil=0;
 function tarotRandom(arr){
@@ -1797,6 +1807,22 @@ var fortuneTimer=null,fortuneIdx=0;   /* 首页中间牌：22张大阿卡纳自�
 /* ---------- 抽牌弹层 ---------- */
 var ftStep='shuffle',fanCards=[],fanAng=0,fanDragging=false,fanStartX=0,fanStartAng=0,fanMoved=false,fanPickEl=null;
 var FT_BACK='';   /* 牌背 data URI，打开时取页面素材 */
+/* 牌副：每张纹理是一副牌的专属牌背。点「换副牌」循环切换，主页三处牌背 + 抽牌弹层同步。 */
+var DECK_BACKS=['assets/i_005.png','assets/i_283.jpg','assets/i_284.jpg','assets/i_285.jpg','assets/i_286.jpg'];
+var deckIdx=0;
+function switchDeck(){
+  deckIdx=(deckIdx+1)%DECK_BACKS.length;
+  var b=DECK_BACKS[deckIdx];
+  FT_BACK=b;
+  var side=document.getElementById('tarotSide'); if(side)side.src=b;
+  var fc=document.querySelector('.fc-back'); if(fc)fc.src=b;
+  var ncBack=document.querySelector('.nc-back'); if(ncBack)ncBack.style.backgroundImage='url('+b+')';
+  /* 名片位未抽取时才换牌背；已抽到牌保留结果牌面 */
+  var ncFace=document.getElementById('ncFace');
+  if(ncFace&&!FT_PICKED())ncFace.style.backgroundImage='url('+b+')';
+  toast('已换第 '+(deckIdx+1)+' 副牌');
+}
+function FT_PICKED(){return typeof ftPickedCard!=='undefined'&&!!ftPickedCard;}
 function ftShow(step){
   ftStep=step;
   var ids={shuffle:'ftStepShuffle',cut:'ftStepCut',fan:'ftStepFan'};
@@ -2038,7 +2064,7 @@ function tapNcTarot(){
   if(big){
     var i=(DECKS.full||[]).indexOf(ftPickedCard);
     big.src=(i>=0&&DECKS_FULL.full&&DECKS_FULL.full[i])?DECKS_FULL.full[i]:ftPickedCard;   /* 放大用完整牌面，四边标题带都在 */
-    big.style.transform=ftPickedRev?'rotate(180deg)':'none';   /* 逆位牌放大时同步倒转 */
+    big.classList.toggle('rev',!!ftPickedRev);   /* 逆位牌放大时同步倒转（用 class，避开 giftPop 末帧 transform 覆盖） */
   }
   var ov=document.getElementById('ncOv');
   ov.classList.remove('popping');void ov.offsetWidth;ov.classList.add('popping');
@@ -2115,7 +2141,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script>(function(){
-  var list=["assets/i_001.jpg","assets/i_002.png","assets/i_003.png","assets/i_004.png","assets/i_005.png","assets/i_006.png","assets/i_007.png","assets/i_008.png","assets/i_009.png","assets/i_010.png","assets/i_011.png","assets/i_012.jpg","assets/i_013.png","assets/i_014.png","assets/i_015.png","assets/i_016.png","assets/i_017.png","assets/i_018.png","assets/i_019.png","assets/i_020.png","assets/i_021.png","assets/i_022.png","assets/i_023.png","assets/i_024.png","assets/i_025.png","assets/i_026.png","assets/i_027.png","assets/i_028.png","assets/i_029.png","assets/i_030.png","assets/i_031.png","assets/i_032.png","assets/i_033.png","assets/i_034.png","assets/i_035.png","assets/i_036.png","assets/i_037.png","assets/i_038.png","assets/i_039.png","assets/i_040.png","assets/i_041.png","assets/i_042.png","assets/i_043.png","assets/i_044.png","assets/i_045.png","assets/i_046.png","assets/i_047.png","assets/i_048.png","assets/i_049.png","assets/i_050.png","assets/i_051.png","assets/i_052.png","assets/i_053.png","assets/i_054.jpg","assets/i_055.jpg","assets/i_056.png","assets/i_057.png","assets/i_058.png","assets/i_059.png","assets/i_060.png","assets/i_061.png","assets/i_062.png","assets/i_063.png","assets/i_064.png","assets/i_065.png","assets/i_066.png","assets/i_067.png","assets/i_068.png","assets/i_069.png","assets/i_070.png","assets/i_071.png","assets/i_072.png","assets/i_073.png","assets/i_074.png","assets/i_075.jpg","assets/i_076.jpg","assets/i_077.jpg","assets/i_078.jpg","assets/i_079.png","assets/i_080.png","assets/i_081.jpg","assets/i_082.jpg","assets/i_083.jpg","assets/i_084.jpg","assets/i_085.jpg","assets/i_086.jpg","assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg","assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg","assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg"],idx=0,BATCH=4;
+  var list=["assets/i_001.jpg","assets/i_002.png","assets/i_003.png","assets/i_004.png","assets/i_005.png","assets/i_006.png","assets/i_007.png","assets/i_008.png","assets/i_009.png","assets/i_010.png","assets/i_011.png","assets/i_012.jpg","assets/i_013.png","assets/i_014.png","assets/i_015.png","assets/i_016.png","assets/i_017.png","assets/i_018.png","assets/i_019.png","assets/i_020.png","assets/i_021.png","assets/i_022.png","assets/i_023.png","assets/i_024.png","assets/i_025.png","assets/i_026.png","assets/i_027.png","assets/i_028.png","assets/i_029.png","assets/i_030.png","assets/i_031.png","assets/i_032.png","assets/i_033.png","assets/i_034.png","assets/i_035.png","assets/i_036.png","assets/i_037.png","assets/i_038.png","assets/i_039.png","assets/i_040.png","assets/i_041.png","assets/i_042.png","assets/i_043.png","assets/i_044.png","assets/i_045.png","assets/i_046.png","assets/i_047.png","assets/i_048.png","assets/i_049.png","assets/i_050.png","assets/i_051.png","assets/i_052.png","assets/i_053.png","assets/i_054.png","assets/i_055.jpg","assets/i_056.jpg","assets/i_057.png","assets/i_058.png","assets/i_059.png","assets/i_060.png","assets/i_061.png","assets/i_062.png","assets/i_063.png","assets/i_064.png","assets/i_065.png","assets/i_066.png","assets/i_067.png","assets/i_068.png","assets/i_069.png","assets/i_070.png","assets/i_071.png","assets/i_072.png","assets/i_073.png","assets/i_074.png","assets/i_075.png","assets/i_076.jpg","assets/i_077.jpg","assets/i_078.jpg","assets/i_079.jpg","assets/i_080.png","assets/i_081.png","assets/i_082.jpg","assets/i_083.jpg","assets/i_084.jpg","assets/i_085.jpg","assets/i_086.jpg","assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg","assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg","assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg","assets/i_283.jpg","assets/i_284.jpg","assets/i_285.jpg","assets/i_286.jpg"],idx=0,BATCH=4;
   function run(){
     if(idx>=list.length)return;
     var grp=list.slice(idx,idx+BATCH),left=grp.length;
