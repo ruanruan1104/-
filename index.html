@@ -580,8 +580,10 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .tarot-player{position:relative;z-index:1;width:100%;max-width:300px;margin:0 auto;padding-top:20px}
 .fortune-row{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:18px}
 .fortune-col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
-.fortune-col .side-card{width:100%;max-width:86px;aspect-ratio:0.62;object-fit:cover;border-radius:3px;
-  margin-top:71px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+/* 侧牌用固定高度容器居中，图片按自身比例显示：不再因 2:3 图片塞进 0.62 框而露出白边 */
+.fortune-col .side-wrap{height:139px;width:100%;margin-top:71px;display:flex;align-items:center;justify-content:center}
+.fortune-col .side-card{width:auto;height:auto;max-width:86px;max-height:139px;object-fit:contain;border-radius:3px;
+  box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .fortune-card{width:100%;max-width:86px;height:142px;perspective:800px;cursor:pointer;background:transparent}
 .fortune-col:has(.fc-inner.spinning),.fortune-col:has(.fc-inner.collapsing){z-index:5}
 .fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d}
@@ -695,7 +697,8 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
   --ft-ink:#FCF3D6;--ft-close:rgba(252,243,214,.7);
   --ft-btn-bg:#FED5D48C;--ft-btn-line:#FED5D4B3;--ft-btn-ink:#58403A;--ft-btn-hover:#FED5D4;
   --ft-pri-bg:#FED5D4;--ft-pri-ink:#58403A;--ft-card-line:rgba(215,236,229,.36)}
-#fortuneOv .box{position:relative;padding:24px 16px 20px;width:min(368px,94vw);max-width:none;min-width:0;border-radius:24px;overflow:hidden;
+/* 今日运势改用与塔罗牌阵相同的大弹层尺寸，功能仍是单张抽牌 */
+#fortuneOv .box{position:relative;padding:22px 16px 18px;width:min(430px,96vw);max-width:none;min-width:0;border-radius:24px;overflow:hidden;
   box-shadow:0 20px 50px rgba(28,24,20,.34),inset 0 1px 0 rgba(255,255,255,.24);
   background:var(--ft-bg)}
 /* 弹层底纹：光晕 + 同心细环 + 星点 + 月牙，主题色统一由变量控制 */
@@ -703,7 +706,7 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
   background:radial-gradient(ellipse at 50% 46%,var(--ft-glow1) 0%,transparent 48%),
              radial-gradient(circle at 14% 12%,var(--ft-glow2) 0%,transparent 30%),
              radial-gradient(circle at 88% 86%,var(--ft-glow3) 0%,transparent 34%)}
-#fortuneOv .ft-art::before{content:"";position:absolute;left:50%;top:48%;width:360px;height:360px;transform:translate(-50%,-50%);border-radius:50%;
+#fortuneOv .ft-art::before{content:"";position:absolute;left:50%;top:48%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;
   background:repeating-radial-gradient(circle,transparent 0 26px,var(--ft-ring) 27px 28px,transparent 29px 40px,var(--ft-ring-alt,var(--ft-ring)) 41px 42px,transparent 43px 54px);
   -webkit-mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.7) 46%,transparent 76%);
   mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.7) 46%,transparent 76%)}
@@ -721,7 +724,12 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 #fortuneOv .ft-art i:nth-child(5){left:50%;top:32px;width:5px;height:5px;margin-left:-2.5px;opacity:.45}
 #fortuneOv .cal-close{z-index:3;color:var(--ft-close)}
 .ft-title{position:relative;z-index:1;font-size:15px;letter-spacing:4px;color:var(--ft-ink);text-align:center;font-weight:500}
-.ft-stage{position:relative;z-index:1;height:310px;margin:16px -16px 0;width:calc(100% + 32px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+.ft-stage{position:relative;z-index:1;height:400px;margin:12px -16px 0;width:calc(100% + 32px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+/* 大弹层里洗牌/切牌与同心圆中心对齐，牌团同步放大 */
+#fortuneOv .ft-step{justify-content:center}   /* 与牌阵一致：牌团/两摞在舞台垂直居中，再上移对齐同心圆 */
+#fortuneOv .ft-deck,#fortuneOv .ft-cut{transform:translateY(-4px)}   /* 今日运势框更高，实测圆心与舞台仅差 4px（牌阵是 28px） */
+#fortuneOv .ft-deck{height:340px}
+#fortuneOv .ft-deck .dc{width:76px;height:128px;margin-left:-38px;margin-top:-64px}
 .ft-step{display:none;flex-direction:column;align-items:center;width:100%;height:100%}
 .ft-step.on{display:flex}
 /* 选牌提示：点「选牌」后短暂浮现，引导玩家从下方牌阵点牌 */
@@ -734,30 +742,21 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
   border-radius:4px;background-size:cover;background-position:center;
   background-color:#fff;box-shadow:0 1px 2px rgba(92,84,74,.13);
   transition:transform .42s cubic-bezier(.2,.7,.3,1)}
-/* 切牌：三叠都是竖放、每叠内部几张牌朝向不一致（散开有层次），左右两份交换位置再合拢（有"切"的交换感） */
-.ft-cut{position:relative;width:100%;max-width:336px;height:270px;--a0:-12deg;--a1:0deg;--a2:12deg;--n0:12deg;--n1:0deg;--n2:-12deg;--b0:-18deg;--b1:0deg;--b2:18deg;--swap:192px;--swapN:-192px}
-.ft-cut .cp{position:absolute;top:64px;width:84px;height:140px;border-radius:4px}
-.ft-cut .cp i{position:absolute;inset:0;border-radius:4px;background-image:var(--bk);
+/* 切牌三摞：保持放大尺寸（110×184），位置和倾斜朝向全部由 JS 随机控制；点一次随机选两摞交换 */
+.ft-cut{position:relative;width:100%;max-width:400px;height:340px}
+.ft-cut .cp{position:absolute;left:0;top:64px;width:110px;height:184px;border-radius:5px}
+.ft-cut.animating .cp{transition:transform .42s cubic-bezier(.3,.1,.2,1)}   /* 只有切牌交换时才有动画，初始定位瞬间完成 */
+.ft-cut .cp i{position:absolute;inset:0;border-radius:5px;background-image:var(--bk);
   background-size:cover;background-position:center;background-color:#fff;
-  box-shadow:0 1px 3px rgba(92,84,74,.22)}
-/* 一摞牌内部几张朝向不一致：角度由 --i 控制，切牌时会重新随机散开 */
-.ft-cut .cp i:nth-child(1){transform:translate(-8px,6px) rotate(var(--i0,-6deg));z-index:1}
-.ft-cut .cp i:nth-child(2){transform:translate(-3px,3px) rotate(var(--i1,4deg));z-index:2}
-.ft-cut .cp i:nth-child(3){transform:rotate(var(--i2,-2deg));z-index:3;box-shadow:0 2px 5px rgba(92,84,74,.28)}
-.ft-cut .cp:nth-child(1){left:6%;transform:translateX(-3px) rotate(var(--a0));z-index:1}
-.ft-cut .cp:nth-child(2){left:calc(50% - 42px);transform:rotate(var(--a1));z-index:3}
-.ft-cut .cp:nth-child(3){left:calc(94% - 84px);transform:translateX(3px) rotate(var(--a2));z-index:2}
-.ft-cut.cutting .cp:nth-child(1){animation:ftCutL 1s ease-in-out;z-index:4}
-.ft-cut.cutting .cp:nth-child(2){animation:ftCutM 1s ease-in-out}
-.ft-cut.cutting .cp:nth-child(3){animation:ftCutR 1s ease-in-out;z-index:1}
-/* 切牌动画：0% 从当前朝向(--a)起飞，50% 交换位置，100% 落到新朝向(--n)，切完画面有变化 */
-@keyframes ftCutL{0%{transform:translateX(-3px) rotate(var(--a0))}50%{transform:translateX(var(--swap)) translateY(-14px) rotate(var(--b0))}100%{transform:translateX(-3px) rotate(var(--n0))}}
-@keyframes ftCutM{0%{transform:rotate(var(--a1))}50%{transform:translateY(-26px) scale(1.03) rotate(var(--b1))}100%{transform:rotate(var(--n1))}}
-@keyframes ftCutR{0%{transform:translateX(3px) rotate(var(--a2))}50%{transform:translateX(var(--swapN)) translateY(-14px) rotate(var(--b2))}100%{transform:translateX(3px) rotate(var(--n2))}}
+  box-shadow:0 1px 4px rgba(92,84,74,.24)}
+/* 一摞内部三层朝向不一致：每摞各自的 --i0/1/2 由 JS 随机生成 */
+.ft-cut .cp i:nth-child(1){transform:translate(-10px,8px) rotate(var(--i0,-6deg));z-index:1}
+.ft-cut .cp i:nth-child(2){transform:translate(-5px,4px) rotate(var(--i1,4deg));z-index:2}
+.ft-cut .cp i:nth-child(3){transform:rotate(var(--i2,-2deg));z-index:3;box-shadow:0 2px 6px rgba(92,84,74,.3)}
 /* 扇形自主选牌 */
-.ft-fan{position:relative;width:100%;height:100%;touch-action:none;cursor:grab;overflow:hidden}
+.ft-fan{position:absolute;left:0;right:0;top:180px;bottom:0;touch-action:none;cursor:grab;overflow:hidden}   /* 与牌阵扇形同尺寸：从舞台 180px 开始 */
 .ft-fan.drag{cursor:grabbing}
-.ft-fan .fc{position:absolute;width:56px;height:120px;margin-left:-28px;border-radius:4px;
+.ft-fan .fc{position:absolute;width:72px;height:120px;margin-left:-36px;border-radius:4px;
   background-color:#fff;background-size:cover;background-position:center;
   box-shadow:0 0 0 1px rgba(150,142,132,.42);   /* 每张牌完整细边框 */
   backface-visibility:hidden;cursor:pointer}
@@ -765,6 +764,9 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .ft-fan .fc-no{position:absolute;left:4px;top:4px;min-width:20px;text-align:left;font-style:normal;
   font-size:10px;font-weight:400;color:rgba(150,142,132,.55);pointer-events:none}
 
+/* 今日运势只抽一张：居中一个虚线牌位（无左右、无文字），抽出的牌正好落进框里 */
+.ft-slot{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:104px;height:174px;
+  border:1px dashed var(--ft-btn-line);border-radius:6px;opacity:.55;z-index:0}
 /* 抽出的牌：牌背朝上放中间，900ms 后翻面；下方扇形原位留空 */
 .ft-drawn{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;pointer-events:none}
 .ft-drawn.on{display:flex}
@@ -799,7 +801,85 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
   background:rgba(58,55,51,.92);color:#fff;font-size:11px;letter-spacing:1px;padding:9px 16px;border-radius:18px;
   opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 未翻牌点完成时，未翻的牌闪一下提醒玩家去翻 */
+@keyframes needFlipGlow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 9px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(120,105,95,.5))}}
+.needFlip{animation:needFlipGlow .45s ease-in-out 2}
 .note{font-size:11px;color:#9e968b;text-align:center;margin-top:16px;line-height:1.8;letter-spacing:1px;max-width:520px}
+
+/* ===== 塔罗牌阵弹层（3张/5张/自由）：比今日运势更大，容纳多张牌摆位 ===== */
+#spreadOv{align-items:center;padding-bottom:24px;
+  --ft-bg:radial-gradient(circle at 16% 14%,rgba(206,217,220,.34) 0%,transparent 32%),
+          radial-gradient(circle at 86% 22%,rgba(211,192,199,.28) 0%,transparent 34%),
+          radial-gradient(circle at 20% 84%,rgba(185,199,186,.28) 0%,transparent 34%),
+          radial-gradient(circle at 84% 82%,rgba(197,189,205,.3) 0%,transparent 36%),
+          linear-gradient(155deg,#87959D 0%,#7E7B88 40%,#91827E 70%,#78857C 100%);
+  --ft-glow1:rgba(235,236,233,.24);--ft-glow2:rgba(213,219,222,.18);--ft-glow3:rgba(70,72,76,.28);
+  --ft-ring:rgba(229,235,236,.22);--ft-ring-alt:rgba(238,226,222,.2);--ft-ring2:rgba(235,229,238,.28);
+  --ft-star:rgba(241,241,237,.66);--ft-ink:#F2F0EC;--ft-close:#C9C9C6;
+  --ft-btn-bg:rgba(255,255,255,.1);--ft-btn-line:rgba(242,240,236,.26);--ft-btn-ink:#F2F0EC;
+  --ft-btn-hover:rgba(255,255,255,.17);--ft-pri-bg:#DED8D0;--ft-pri-ink:#4A4B4C}
+#spreadOv .box{position:relative;padding:22px 16px 18px;width:min(430px,96vw);max-width:none;border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(28,24,20,.34),inset 0 1px 0 rgba(255,255,255,.24);background:var(--ft-bg)}
+#spreadOv .ft-art{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,var(--ft-glow1) 0%,transparent 48%),
+             radial-gradient(circle at 14% 12%,var(--ft-glow2) 0%,transparent 30%),
+             radial-gradient(circle at 88% 86%,var(--ft-glow3) 0%,transparent 34%)}
+#spreadOv .ft-art::before{content:"";position:absolute;left:50%;top:48%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 30px,var(--ft-ring) 31px 32px,transparent 33px 47px,var(--ft-ring-alt) 48px 49px,transparent 50px 62px);
+  -webkit-mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.7) 46%,transparent 76%);mask-image:radial-gradient(circle,#000 12%,rgba(0,0,0,.7) 46%,transparent 76%)}
+#spreadOv .ft-art i{position:absolute;width:9px;height:9px;background:var(--ft-star);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+#spreadOv .ft-art i:nth-child(1){left:34px;top:80px;opacity:.8}
+#spreadOv .ft-art i:nth-child(2){right:46px;top:40px;width:22px;height:22px;opacity:.55;border-radius:50%;clip-path:none;
+  -webkit-mask-image:radial-gradient(circle at 66% 34%,transparent 0 10px,#000 11px);mask-image:radial-gradient(circle at 66% 34%,transparent 0 10px,#000 11px)}
+#spreadOv .ft-art i:nth-child(3){left:22px;bottom:120px;width:7px;height:7px;opacity:.55}
+#spreadOv .ft-art i:nth-child(4){right:28px;bottom:150px;opacity:.7}
+#spreadOv .cal-close{z-index:5;color:var(--ft-close)}
+.sp-title{position:relative;z-index:1;font-size:15px;letter-spacing:4px;color:var(--ft-ink);text-align:center;font-weight:500}
+.sp-tabs{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;margin:14px 0 2px}
+.sp-tabs button{flex:0 0 auto;border:1px solid var(--ft-btn-line);background:var(--ft-btn-bg);border-radius:16px;
+  padding:6px 16px;font-family:inherit;font-size:11px;letter-spacing:2px;color:var(--ft-btn-ink);cursor:pointer;transition:background .15s,transform .12s}
+.sp-tabs button.on{background:var(--ft-pri-bg);border-color:var(--ft-pri-bg);color:var(--ft-pri-ink)}
+.sp-tabs button:active{transform:scale(.96)}
+.sp-stage{position:relative;z-index:1;height:400px;margin:12px -16px 0;width:calc(100% + 32px);overflow:hidden}
+/* 牌阵弹层比今日运势大：洗牌/切牌阶段居中，牌团按大界面等比放大 */
+#spreadOv .sp-step{justify-content:center}
+/* 牌团上移对齐弹层里同心圆的中心（实测同心圆中心比 stage 中心高约 28px） */
+#spreadOv .ft-deck,#spreadOv .ft-cut{transform:translateY(-28px)}
+#spreadOv .ft-deck{height:340px}
+#spreadOv .ft-deck .dc{width:76px;height:128px;margin-left:-38px;margin-top:-64px}
+.sp-step{display:none;flex-direction:column;align-items:center;width:100%;height:100%;position:relative}
+.sp-step.on{display:flex}
+.sp-hint{position:absolute;left:0;right:0;top:0;text-align:center;z-index:6;font-size:11px;letter-spacing:2px;color:var(--ft-ink);opacity:.9}
+/* 选牌阶段：上方三牌位常驻，下方扇形牌阵；选中的牌直接飞到牌位，不再跳独立界面 */
+.sp-pick{position:absolute;inset:0}
+/* 选牌扇形：复用今日运势牌背图，独立容器 */
+.sp-fan{position:absolute;left:0;right:0;top:180px;bottom:0;touch-action:none;cursor:grab;overflow:hidden}
+.sp-fan.drag{cursor:grabbing}
+.sp-fan .fc{position:absolute;width:72px;height:120px;margin-left:-36px;border-radius:4px;background-color:#fff;background-size:cover;background-position:center;
+  box-shadow:0 0 0 1px rgba(150,142,132,.42);backface-visibility:hidden;cursor:pointer}
+.sp-fan .fc-no{position:absolute;left:4px;top:4px;min-width:20px;text-align:left;font-style:normal;font-size:10px;color:rgba(150,142,132,.55);pointer-events:none}
+.sp-fan .fc.picked{visibility:hidden!important;pointer-events:none}
+/* 摆牌位：3张左中右，虚线空位常驻；选中即从扇形飞到对应位置，牌背朝上，点击逐张揭牌 */
+.sp-slots{position:absolute;left:0;right:0;top:18px;z-index:2;display:flex;align-items:flex-start;justify-content:center;gap:14px;pointer-events:none}
+.sp-slot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sp-slot .sp-empty{width:84px;height:140px;border:1px dashed var(--ft-btn-line);border-radius:6px;opacity:.55}
+.sp-slot .sp-flip{position:absolute;left:0;top:0;width:84px;height:140px;perspective:1000px;cursor:pointer;pointer-events:auto;
+  opacity:0;transform:translateY(16px);transition:opacity .35s,transform .55s cubic-bezier(.2,1,.3,1)}
+.sp-slot .sp-holder{position:relative;width:84px;height:140px}
+.sp-slot .sp-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.sp-slot .sp-flip-inner.flipped{transform:rotateY(180deg)}
+.sp-slot .sp-face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;background-size:contain;background-position:center;
+  background-repeat:no-repeat;background-color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.sp-slot .sp-back{background-size:cover;background-color:transparent}   /* 牌背铺满牌位，去掉上下白边 */
+.sp-slot .sp-front{transform:rotateY(180deg)}
+.sp-slot .sp-front.rev{transform:rotateY(180deg) rotate(180deg)}
+.sp-slot .sp-pos{font-size:10px;letter-spacing:2px;color:var(--ft-ink);opacity:.82}
+.sp-ctl{position:relative;z-index:1;display:flex;gap:10px;width:100%;margin-top:14px}
+.sp-ctl button{flex:1;border:1px solid var(--ft-btn-line);background:var(--ft-btn-bg);border-radius:18px;padding:9px 0;
+  font-family:inherit;font-size:11px;letter-spacing:2px;color:var(--ft-btn-ink);cursor:pointer;transition:background .15s,transform .12s}
+.sp-ctl button.pri{background:var(--ft-pri-bg);border-color:var(--ft-pri-bg);color:var(--ft-pri-ink)}
+.sp-ctl button:active{transform:scale(.97)}
 
 /* 手机/触屏设备：铺满视口，去掉样机外壳与说明 header；桌面宽屏仍保留样机预览。
    html.native 由脚本按「触屏 或 屏幕短边≤600px」判定，横竖屏都能命中 */
@@ -903,7 +983,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
         <div class="tarot-player">
           <div class="fortune-row">
             <div class="fortune-col">
-              <img class="side-card" id="tarotSide" src="assets/i_005.png" alt="" loading="lazy" decoding="async">
+              <div class="side-wrap"><img class="side-card" id="tarotSide" src="assets/i_005.png" alt="" loading="lazy" decoding="async"></div>
               <button class="fortune-cap" type="button" id="drawTarotBtn">塔罗牌</button>
             </div>
             <div class="fortune-col">
@@ -915,7 +995,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
               <div class="fc-orient" id="fcOrient"></div>
             </div>
             <div class="fortune-col">
-              <img class="side-card" id="lenoSide" src="assets/i_012.jpg" alt="" loading="lazy" decoding="async">
+              <div class="side-wrap"><img class="side-card" id="lenoSide" src="assets/i_012.jpg" alt="" loading="lazy" decoding="async"></div>
               <button class="fortune-cap" type="button" id="drawLenoBtn">雷诺曼</button>
             </div>
           </div>
@@ -1245,6 +1325,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       <!-- 阶段3 扇形自主选牌：牌阵在下方，抽出的牌背放中间翻面，原位留空 -->
       <div class="ft-step" id="ftStepFan">
         <div class="ft-hint" id="ftHint">请从下方牌阵中选一张牌</div>
+        <div class="ft-slot" id="ftSlot"></div>
         <div class="ft-fan" id="ftFan"></div>
         <div class="ft-drawn" id="ftDrawn">
           <div class="ft-flip" id="ftFlip">
@@ -1258,6 +1339,41 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       </div>
     </div>
     <div class="ft-ctl" id="ftCtl"></div>
+  </div></div>
+
+  <!-- 塔罗牌阵弹层：牌阵选择(3张/5张/自由) → 选3张依次摆左中右 → 逐张揭牌 -->
+  <div class="overlay" id="spreadOv"><div class="box">
+    <div class="ft-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button class="cal-close" onclick="closeSpreadOv()" aria-label="关闭">×</button>
+    <div class="sp-title">塔罗牌</div>
+    <div class="sp-tabs">
+      <button type="button" class="on" data-n="3" onclick="spSetSpread(3,this)">3张</button>
+      <button type="button" data-n="5" onclick="spSetSpread(5,this)">5张</button>
+      <button type="button" data-n="free" onclick="spSetSpread('free',this)">自由牌阵</button>
+    </div>
+    <div class="sp-stage">
+      <!-- 阶段1 洗牌：与今日运势同一套乱牌搅动动画 -->
+      <div class="sp-step" id="spStepShuffle"><div class="ft-deck" id="spDeck"></div></div>
+      <!-- 阶段2 切牌：三叠左右交换，切后朝向变化 -->
+      <div class="sp-step" id="spStepCut">
+        <div class="ft-cut" id="spCut">
+          <div class="cp"><i></i><i></i><i></i></div>
+          <div class="cp"><i></i><i></i><i></i></div>
+          <div class="cp"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <!-- 阶段3 选牌：三个牌位一直在上方，选一张就摆一张，不跳界面 -->
+      <div class="sp-step on" id="spStepPick">
+        <div class="sp-pick">
+          <div class="sp-slots" id="spSlots"></div>
+          <div class="sp-fan" id="spFan"></div>
+        </div>
+      </div>
+      <div class="sp-step" id="spStepSoon">
+        <div class="sp-hint" id="spSoonHint" style="top:44%">敬请期待</div>
+      </div>
+    </div>
+    <div class="sp-ctl" id="spCtl"></div>
   </div></div>
 
   <!-- 主页「纪念日」入口：独立的倒计时列表，不打开日历 -->
@@ -1778,7 +1894,7 @@ document.getElementById('memoOv').addEventListener('click',function(e){if(e.targ
 document.getElementById('memoWriteOv').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
 /* 主页塔罗：三个标题按钮都能抽牌——左塔罗牌背/中今日运势/右雷诺曼牌背；中间默认22张大阿卡纳自动轮播，下方跑马灯同牌组 */
 var DECKS={"major":["assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg"],"full":["assets/i_108.jpg","assets/i_103.jpg","assets/i_091.jpg","assets/i_101.jpg","assets/i_096.jpg","assets/i_106.jpg","assets/i_102.jpg","assets/i_097.jpg","assets/i_088.jpg","assets/i_107.jpg","assets/i_105.jpg","assets/i_087.jpg","assets/i_090.jpg","assets/i_099.jpg","assets/i_093.jpg","assets/i_089.jpg","assets/i_092.jpg","assets/i_104.jpg","assets/i_095.jpg","assets/i_094.jpg","assets/i_098.jpg","assets/i_100.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg"],"leno":["assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg"]};
-var DECKS_FULL={"major":["assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg"],"full":["assets/i_226.jpg","assets/i_221.jpg","assets/i_209.jpg","assets/i_219.jpg","assets/i_214.jpg","assets/i_224.jpg","assets/i_220.jpg","assets/i_215.jpg","assets/i_206.jpg","assets/i_225.jpg","assets/i_223.jpg","assets/i_205.jpg","assets/i_208.jpg","assets/i_217.jpg","assets/i_211.jpg","assets/i_207.jpg","assets/i_210.jpg","assets/i_222.jpg","assets/i_213.jpg","assets/i_212.jpg","assets/i_216.jpg","assets/i_218.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg"]};   /* 完整牌面（含标题带），仅用于放大查看 */
+var DECKS_FULL={"major":["assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg"],"full":["assets/i_226.jpg","assets/i_221.jpg","assets/i_209.jpg","assets/i_219.jpg","assets/i_214.jpg","assets/i_224.jpg","assets/i_220.jpg","assets/i_215.jpg","assets/i_206.jpg","assets/i_225.jpg","assets/i_223.jpg","assets/i_205.jpg","assets/i_208.jpg","assets/i_217.jpg","assets/i_211.jpg","assets/i_207.jpg","assets/i_210.jpg","assets/i_222.jpg","assets/i_213.jpg","assets/i_212.jpg","assets/i_216.jpg","assets/i_218.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg"],"leno":["assets/i_283.jpg","assets/i_284.jpg","assets/i_285.jpg","assets/i_286.jpg","assets/i_287.jpg","assets/i_288.jpg","assets/i_289.jpg","assets/i_290.jpg","assets/i_291.jpg","assets/i_292.jpg","assets/i_293.jpg","assets/i_294.jpg","assets/i_295.jpg","assets/i_296.jpg","assets/i_297.jpg","assets/i_298.jpg","assets/i_299.jpg","assets/i_300.jpg","assets/i_301.jpg","assets/i_302.jpg","assets/i_303.jpg","assets/i_304.jpg","assets/i_305.jpg","assets/i_306.jpg","assets/i_307.jpg","assets/i_308.jpg","assets/i_309.jpg","assets/i_310.jpg","assets/i_311.jpg","assets/i_312.jpg","assets/i_313.jpg","assets/i_314.jpg","assets/i_315.jpg","assets/i_316.jpg","assets/i_317.jpg","assets/i_318.jpg","assets/i_319.jpg","assets/i_320.jpg","assets/i_321.jpg","assets/i_322.jpg"]};   /* 完整牌面（含标题带），仅用于放大查看 */
 var CARD_NAME_LIST=["世界","高塔","皇帝","节制","隐者","太阳","恶魔","命运之轮","魔术师","审判","月亮","愚者","皇后","倒吊人","恋人","女祭司","教皇","星星","力量","战车","正义","死神","圣杯一","圣杯二","圣杯三","圣杯四","圣杯五","圣杯六","圣杯七","圣杯八","圣杯九","圣杯十","宝剑一","宝剑二","宝剑三","宝剑四","宝剑五","宝剑六","宝剑七","宝剑八","宝剑九","宝剑十","圣杯侍从","圣杯骑士","圣杯王后","圣杯国王","星币侍从","星币骑士","星币王后","星币国王","宝剑侍从","宝剑骑士","宝剑王后","宝剑国王","权杖侍从","权杖骑士","权杖王后","权杖国王","星币一","星币二","星币三","星币四","星币五","星币六","星币七","星币八","星币九","星币十","权杖一","权杖二","权杖三","权杖四","权杖五","权杖六","权杖七","权杖八","权杖九","权杖十"];
 var fortuneIdx=0,fortuneTimer=null,fortunePauseUntil=0;
 function tarotRandom(arr){
@@ -1790,16 +1906,21 @@ function tarotFlip(el){
   void el.offsetWidth;  /* 强制重排，连点也能重播翻牌动画 */
   el.classList.add('drawing');
 }
-function bindDraw(btnId,imgId,deck,after){
+function bindDraw(btnId,imgId,deck,fullDeck){
   var btn=document.getElementById(btnId);
   var img=document.getElementById(imgId);
   if(!btn||!img)return;
   btn.addEventListener('click',function(){
     var card=tarotRandom(deck);
     if(!card)return;
-    img.src=card;
+    /* 侧牌展示完整牌面（标题带/边框都在）：从完整牌组取同下标的图 */
+    var showCard=card;
+    if(fullDeck&&fullDeck.length){
+      var i=(deck||[]).indexOf(card);
+      if(i>=0&&fullDeck[i])showCard=fullDeck[i];
+    }
+    img.src=showCard;
     tarotFlip(img);
-    if(after)after();
   });
 }
 /* 今日运势：点按钮/中间牌 → 打开抽牌弹层（洗牌→切牌→自主选牌→结果），牌面取78张完整塔罗牌 */
@@ -1808,7 +1929,7 @@ var fortuneTimer=null,fortuneIdx=0;   /* 首页中间牌：22张大阿卡纳自�
 var ftStep='shuffle',fanCards=[],fanAng=0,fanDragging=false,fanStartX=0,fanStartAng=0,fanMoved=false,fanPickEl=null;
 var FT_BACK='';   /* 牌背 data URI，打开时取页面素材 */
 /* 牌副：每张纹理是一副牌的专属牌背。点「换副牌」循环切换，主页三处牌背 + 抽牌弹层同步。 */
-var DECK_BACKS=['assets/i_005.png','assets/i_283.jpg','assets/i_284.jpg','assets/i_285.jpg','assets/i_286.jpg'];
+var DECK_BACKS=['assets/i_005.png','assets/i_323.jpg','assets/i_324.jpg','assets/i_325.jpg','assets/i_326.jpg'];
 var deckIdx=0;
 function switchDeck(){
   deckIdx=(deckIdx+1)%DECK_BACKS.length;
@@ -1835,38 +1956,57 @@ function ftShow(step){
   var hint=document.getElementById('ftHint');
   if(hint)hint.classList.remove('on');   /* 切阶段时清掉选牌提示 */
   renderFtCtl();
-  if(step==='cut')setCutOrient();
+  if(step==='cut'){
+    setCutOrient();                       /* 先收拢成一摞 */
+    if(ftAutoCutTimer)clearTimeout(ftAutoCutTimer);
+    ftAutoCutTimer=setTimeout(function(){cutAnim('ftCut');},120);  /* 洗牌后进入切牌自动先切一次给玩家看 */
+  }
   if(step==='fan')buildFan();
 }
-/* 切牌三叠：左右两摞朝向相反（一摞往左倒、一摞往右倒），切一下外八/内八互换，幅度随机，每摞内部几张朝向也随机不一致。
-   --a=本次当前朝向，--n=切后落点朝向，--b=飞到半空的角度；不翻180°以免提前暴露正逆位 */
+/* 切牌三摞：每次点切牌随机选两摞交换位置，每摞倾斜朝向（正/反）也随机；不翻180°以免提前暴露正逆位 */
 function randInner(){
   /* 一摞内部三层：负倾角、正倾角、近正，保证朝向各不相同 */
   return [-(4+Math.floor(Math.random()*6)), (4+Math.floor(Math.random()*6)), (Math.random()<0.5?-1:1)*(1+Math.floor(Math.random()*3))];
 }
-function setCutOrient(){
-  var c=document.getElementById('ftCut');if(!c)return;
-  var flipped=!!c._cutFlipped;
-  var m1=10+Math.floor(Math.random()*7);   /* 每摞倾斜幅度 10~16° */
-  var m2=10+Math.floor(Math.random()*7);
-  /* 左右相反：没翻=左往左(-)/右往右(+)，翻过=左往右(+)/右往左(-) */
-  var a=[flipped?m1:-m1, 0, flipped?-m2:m2];
-  var n=[flipped?-m1:m1, 0, flipped?m2:-m2];
-  var b=[a[0]*1.4, 0, a[2]*1.4];
-  for(var i=0;i<3;i++){
-    c.style.setProperty('--a'+i,a[i]+'deg');
-    c.style.setProperty('--b'+i,b[i]+'deg');
-    c.style.setProperty('--n'+i,n[i]+'deg');
+/* 朝向随机＝正立/倒立（0° 或 180°），牌身始终竖着，不横放、不左右倾斜 */
+function randCutAng(){ return Math.random()<0.5?0:180; }
+/* 三摞的基准 x（左 / 居中 / 右，按容器实际宽度排开），pos=当前占据的位置编号 0/1/2 */
+function cutBaseX(c,pos){
+  var W=c.clientWidth||400, pad=Math.round(W*0.04);
+  return [pad, Math.round(W/2-55), W-pad-110][pos];
+}
+/* state: 'stack'=收拢成一摞（居中、轻微错开、正立），'spread'=散成左中右三摞（各自随机正/反） */
+function cpApply(c,cp,state,lift){
+  var self=parseInt(cp.getAttribute('data-i'),10);
+  var dx,ang;
+  if(state==='stack'){
+    var W=c.clientWidth||400;
+    dx=Math.round(W/2-55)+(self-1)*4;   /* 三摞收在中间，轻微错开像一摞牌 */
+    ang=0;                              /* 收拢后正立，和洗完牌的一摞一致 */
+  }else{
+    var pos=parseInt(cp.getAttribute('data-pos'),10);
+    dx=cutBaseX(c,pos);
+    ang=cp._ang||0;
   }
-  var inner=randInner();
-  c.style.setProperty('--i0',inner[0]+'deg');
-  c.style.setProperty('--i1',inner[1]+'deg');
-  c.style.setProperty('--i2',inner[2]+'deg');
-  /* 交换距离随弹层实际宽度走，保证不同阶段框尺寸一致 */
-  var swap=Math.round((c.clientWidth||336)*0.88-84);
-  if(swap<120)swap=120;
-  c.style.setProperty('--swap',swap+'px');
-  c.style.setProperty('--swapN',(-swap)+'px');
+  var ty=lift?-22:0, sc=lift?1.04:1;
+  cp.style.transform='translate('+dx.toFixed(1)+'px,'+ty+'px) rotate('+ang+'deg) scale('+sc+')';
+}
+function setCutOrient(id){
+  var c=document.getElementById(id||'ftCut');if(!c)return;
+  var cps=c.querySelectorAll('.cp');
+  for(var i=0;i<cps.length;i++){
+    var cp=cps[i];
+    if(cp.getAttribute('data-i')===null){
+      cp.setAttribute('data-i',i);
+      cp.setAttribute('data-pos',i);      /* 初始：第 i 摞占第 i 个位置 */
+      cp._ang=randCutAng();               /* 初始朝向随机正/反 */
+    }
+    var inner=randInner();                /* 每摞内部三层朝向各不相同 */
+    cp.style.setProperty('--i0',inner[0]+'deg');
+    cp.style.setProperty('--i1',inner[1]+'deg');
+    cp.style.setProperty('--i2',inner[2]+'deg');
+    cpApply(c,cp,'stack',false);          /* 默认收拢成一摞 */
+  }
 }
 function renderFtCtl(){
   var ctl=document.getElementById('ftCtl');if(!ctl)return;
@@ -1881,7 +2021,7 @@ function renderFtCtl(){
     var drawn=document.getElementById('ftDrawn');
     if(drawn&&drawn.classList.contains('on')){
       h='<button type="button" onclick="reFortune()">再抽一次</button>'+   /* 回到洗牌，重洗+重切后重新选牌 */
-        '<button type="button" class="pri" onclick="closeFortuneOv()">完成</button>';
+        '<button type="button" class="pri" onclick="ftFinish()">完成</button>';
     }else{
       h='<button type="button" onclick="reFortune()">‹ 重新洗牌</button>'+
         '<button type="button" class="pri" onclick="ftShowHint()">选牌</button>';
@@ -1889,12 +2029,12 @@ function renderFtCtl(){
   }
   ctl.innerHTML=h;
 }
-var ftShuffleTimer=null;
-function buildDeck(){
-  var d=document.getElementById('ftDeck');if(!d)return;
-  var n=42,html='';
+var ftShuffleTimer=null,ftAutoCutTimer=null;
+function buildDeck(id,back){
+  var d=document.getElementById(id||'ftDeck');if(!d)return;
+  var bk=back||FT_BACK,n=42,html='';
   for(var i=0;i<n;i++){
-    html+='<div class="dc ft-bk" style="background-image:url('+FT_BACK+')"></div>';
+    html+='<div class="dc ft-bk" style="background-image:url('+bk+')"></div>';
   }
   d.innerHTML=html;
 }
@@ -1925,12 +2065,24 @@ function closeFortuneOv(){
   if(ov)ov.classList.remove('on');
   if(ftShuffleTimer){clearInterval(ftShuffleTimer);ftShuffleTimer=null;}
 }
+/* 完成前必须翻牌：没翻就提示并让未翻的牌闪一下，翻齐了才关闭 */
+function ftFinish(){
+  var inner=document.getElementById('ftFlipInner');
+  if(!inner||!inner.classList.contains('flipped')){
+    toast('请先轻触牌背翻牌');
+    var flip=document.querySelector('#fortuneOv .ft-flip');
+    if(flip){flip.classList.remove('needFlip');void flip.offsetWidth;flip.classList.add('needFlip');
+      setTimeout(function(){flip.classList.remove('needFlip');},1000);}
+    return;
+  }
+  closeFortuneOv();
+}
 /* 洗牌：一张牌堆 → 撒开成乱牌团 → 持续搅动 → 收回一张；可反复点“洗牌/再洗一次” */
 function ftShuffle(){
   var d=document.getElementById('ftDeck');if(!d)return;
   if(ftShuffleTimer){clearInterval(ftShuffleTimer);ftShuffleTimer=null;}
   var cards=d.querySelectorAll('.dc');
-  var w=302,h=200;   /* 牌放大后收紧散开范围，牌团更密、不溢出舞台 */
+  var w=360,h=260;   /* 大弹层：牌团散开范围同步放大 */
   function scatter(tick){
     for(var i=0;i<cards.length;i++){
       var ang=Math.random()*Math.PI*2;
@@ -1952,24 +2104,52 @@ function ftShuffle(){
       for(var i=0;i<cards.length;i++){
         cards[i].style.transition='transform .6s cubic-bezier(.22,.7,.25,1)';
         var dx=-(i%12)*0.9, dy=(i%12)*0.7, rot=-7+(i%14)*1.05;
-        cards[i].style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale(1.45)';
+        cards[i].style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale(1.6)';
       }
       return;
     }
     scatter(ticks);                        /* 持续搅动 */
   },480);
 }
-/* 切牌：三叠左右分开再合拢；可反复点“切牌/再切一次” */
-function ftCut(){
-  var c=document.getElementById('ftCut');if(!c)return;
-  setCutOrient();                         /* 按当前方向生成朝向+落点 */
-  c._cutFlipped=!c._cutFlipped;           /* 翻转，下次切时左右朝向相反 */
-  c.classList.remove('cutting');void c.offsetWidth;c.classList.add('cutting');
-  if(c._cutTimer)clearTimeout(c._cutTimer);
-  c._cutTimer=setTimeout(function(){      /* 动画落到 --n 后，把 --a 同步成新朝向，避免停住时跳回旧角度 */
-    for(var i=0;i<3;i++)c.style.setProperty('--a'+i,c.style.getPropertyValue('--n'+i));
-  },900);
+/* 切牌循环：一摞 → 散成三摞 → 随机两摞抬起交换 → 收回一摞；可反复点“切牌/再切一次” */
+function cutAnim(id){
+  var c=document.getElementById(id||'ftCut');if(!c)return;
+  setCutOrient(id);                       /* 保证三摞已初始化 */
+  var cps=c.querySelectorAll('.cp');
+  var p=Math.floor(Math.random()*3), q=Math.floor(Math.random()*3);
+  while(q===p)q=Math.floor(Math.random()*3);   /* 随机两个不同的位置交换 */
+  var a=null,b=null;
+  for(var i=0;i<cps.length;i++){
+    var cp=cps[i];
+    if(parseInt(cp.getAttribute('data-pos'),10)===p)a=cp;
+    if(parseInt(cp.getAttribute('data-pos'),10)===q)b=cp;
+  }
+  if(!a||!b)return;
+  c.classList.remove('animating');void c.offsetWidth;c.classList.add('animating');  /* 启用过渡动画 */
+  if(c._cutTimers)c._cutTimers.forEach(clearTimeout);
+  var T=[];c._cutTimers=T;
+  /* ① 从一摞散成三摞（左中右） */
+  for(var i=0;i<cps.length;i++)cpApply(c,cps[i],'spread',false);
+  /* ② 抬起随机两摞、交换位置、朝向重随机，落下 */
+  T.push(setTimeout(function(){
+    a.style.zIndex=5;b.style.zIndex=4;
+    a._ang=randCutAng();b._ang=randCutAng();
+    cpApply(c,a,'spread',true);cpApply(c,b,'spread',true);
+    T.push(setTimeout(function(){
+      a.setAttribute('data-pos',q);b.setAttribute('data-pos',p);
+      cpApply(c,a,'spread',false);cpApply(c,b,'spread',false);
+      /* ③ 三摞收回一摞 */
+      T.push(setTimeout(function(){
+        for(var k=0;k<cps.length;k++)cpApply(c,cps[k],'stack',false);
+        T.push(setTimeout(function(){
+          a.style.zIndex='';b.style.zIndex='';c.classList.remove('animating');
+        },460));
+      },480));
+    },440));
+  },480));
 }
+function ftCut(){cutAnim('ftCut');}
+function spCut(){cutAnim('spCut');}
 /* 扇形牌阵：12 张牌背沿圆弧排布，可拖动 / 滚轮切换，点一张抽牌 */
 /* 选牌：整副牌（78张）沿大圆弧层层叠放，左右滑动滚动整叠牌，点一张抽对应牌 */
 /* 编号 1-78 固定按位置排，牌面顺序洗牌随机对应到各编号；正逆位也随机。数字只是位置数量显示，不变。 */
@@ -1977,6 +2157,8 @@ var ftFanDeck=[];
 function buildFan(){
   var fan=document.getElementById('ftFan');if(!fan)return;
   fanAng=0;ftLocked=false;ftPickedCard=null;   /* 重建牌阵=新一轮，解锁抽牌 */
+  var slot=document.getElementById('ftSlot');
+  if(slot)slot.style.display='';                /* 新一轮恢复虚线牌位框 */
   var arr=DECKS.full||DECKS.major||[];
   var n=arr.length||78,html='';
   ftFanDeck=arr.slice();
@@ -1993,7 +2175,7 @@ function buildFan(){
 function layoutFan(){
   var fan=document.getElementById('ftFan');if(!fan)return;
   var cards=fan.querySelectorAll('.fc');
-  var cx=(fan.clientWidth||336)/2,cy=400,R=200;   /* 牌阵下移：只露出牌的上半截，像从底部摊开的一排牌 */
+  var cx=(fan.clientWidth||400)/2,cy=190,R=165;   /* 与牌阵一致：中间牌收在上面，底部留出空心圆弧 */
   cards.forEach(function(c){
     var a=parseFloat(c.getAttribute('data-a'))+fanAng;
     var x=cx+R*Math.sin(a*Math.PI/180);
@@ -2004,7 +2186,7 @@ function layoutFan(){
     var no=c.querySelector('.fc-no');
     if(no)no.style.transform='rotate('+(-rot).toFixed(1)+'deg)';   /* 数字保持竖直 */
     c.style.setProperty('--fc-line-x',a<0?'1px':'-1px');   /* 线只画在牌阵内侧，外侧边界干净 */
-    c.style.zIndex=Math.round(400-Math.abs(a));   /* 滚到中央的牌浮到最上层，首尾也能看清并点到 */
+    c.style.zIndex=parseInt(c.getAttribute('data-i'),10)+1;   /* 按牌序叠放：后一张压前一张，40 号不再整张露出 */
     c.style.visibility=(Math.abs(a)>82?'hidden':'visible');
   });
 }
@@ -2029,6 +2211,8 @@ function pickFanCard(el){
   if(el)el.classList.add('picked');                            /* 扇形原位留空 */
   var drawn=document.getElementById('ftDrawn');
   if(drawn)drawn.classList.add('on');                          /* 抽出的牌背放中间 */
+  var slot=document.getElementById('ftSlot');
+  if(slot)slot.style.display='none';                           /* 牌已落进牌位，隐藏虚线框，避免牌顶上方露出一条线 */
   renderFtCtl();
 }
 /* 玩家点一下中间牌背才翻面：牌面图此刻才写入，正逆位提前定好、翻开时才出现 */
@@ -2102,6 +2286,233 @@ function bindFanEvents(){
     layoutFan();
   },{passive:false});
 }
+/* ===== 塔罗牌阵弹层（3张/5张/自由）：选3张依次摆左中右，再逐张揭牌 ===== */
+var SP_BACK='',spSpread=3,spStage='shuffle',spFanDeck=[],spFanAng=0,spPicks=[],spDragging=false,spStartX=0,spStartAng=0,spMoved=false,spDownEl=null,spShuffleTimer=null,spAutoCutTimer=null;
+var SP_POS=['左边','中间','右边'];
+function spShowStep(s){
+  spStage=s;
+  ['shuffle','cut','pick','soon'].forEach(function(k){
+    var el=document.getElementById('spStep'+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el)el.classList.toggle('on',k===s);
+  });
+  spRenderCtl();
+}
+function openSpreadOv(){
+  var side=document.getElementById('tarotSide');
+  SP_BACK=side?side.src:(DECK_BACKS[deckIdx]||'');
+  var ov=document.getElementById('spreadOv');
+  ov.style.setProperty('--bk','url("'+SP_BACK+'")');
+  ov.classList.add('on');
+  spSetSpread(3,document.querySelector('#spreadOv .sp-tabs button'));
+}
+function closeSpreadOv(){
+  document.getElementById('spreadOv').classList.remove('on');
+  if(spShuffleTimer){clearInterval(spShuffleTimer);spShuffleTimer=null;}
+}
+/* 完成前必须全部翻牌：有未翻的牌就提示并让它们闪一下，翻齐了才关闭 */
+function spFinish(){
+  var flips=document.querySelectorAll('#spSlots .sp-flip'),un=[];
+  flips.forEach(function(f){
+    var inner=f.querySelector('.sp-flip-inner');
+    if(!inner||!inner.classList.contains('flipped'))un.push(f);
+  });
+  if(un.length){
+    toast('请先轻触牌背，翻齐 '+un.length+' 张牌');
+    un.forEach(function(f){
+      f.classList.remove('needFlip');void f.offsetWidth;f.classList.add('needFlip');
+      setTimeout(function(){f.classList.remove('needFlip');},1000);
+    });
+    return;
+  }
+  closeSpreadOv();
+}
+function spSetSpread(n,btn){
+  spSpread=n;
+  document.querySelectorAll('#spreadOv .sp-tabs button').forEach(function(b){b.classList.toggle('on',b===btn);});
+  if(n===3)spStartShuffle();               /* 与今日运势一样：洗牌 → 切牌 → 选牌 */
+  else{
+    var h=document.getElementById('spSoonHint');
+    if(h)h.textContent=(n===5?'5 张牌阵':'自由牌阵')+' · 敬请期待';
+    spShowStep('soon');
+  }
+}
+/* 洗牌阶段：乱牌团散开、搅动、收回，可反复点“洗牌/再洗一次” */
+function spStartShuffle(){
+  spShowStep('shuffle');
+  buildDeck('spDeck',SP_BACK);
+  setTimeout(spShuffle,100);
+}
+function spShuffle(){
+  var d=document.getElementById('spDeck');if(!d)return;
+  if(spShuffleTimer){clearInterval(spShuffleTimer);spShuffleTimer=null;}
+  var cards=d.querySelectorAll('.dc');
+  var w=360,h=260;   /* 大弹层专用：牌团放大并居中，不沿用今日运势小弹层的尺寸 */
+  function scatter(tick){
+    for(var i=0;i<cards.length;i++){
+      var ang=Math.random()*Math.PI*2;
+      var rad=0.35+Math.sqrt(Math.random())*0.65;
+      var x=Math.cos(ang)*rad*(w/2-30);
+      var y=Math.sin(ang)*rad*(h/2-32)+14;
+      var rot=(Math.random()-.5)*110;
+      cards[i].style.transition=tick===0?'transform .6s cubic-bezier(.22,.7,.25,1)':'transform .5s ease-in-out';
+      cards[i].style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) rotate('+rot.toFixed(0)+'deg)';
+    }
+  }
+  scatter(0);
+  var ticks=0;
+  spShuffleTimer=setInterval(function(){
+    ticks++;
+    if(ticks>=5){
+      clearInterval(spShuffleTimer);spShuffleTimer=null;
+      for(var i=0;i<cards.length;i++){
+        cards[i].style.transition='transform .6s cubic-bezier(.22,.7,.25,1)';
+        var dx=-(i%12)*0.9, dy=(i%12)*0.7, rot=-7+(i%14)*1.05;
+        cards[i].style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale(1.6)';
+      }
+      return;
+    }
+    scatter(ticks);
+  },480);
+}
+function spGoCut(){
+  spShowStep('cut');
+  setCutOrient('spCut');                  /* 先收拢成一摞 */
+  if(spAutoCutTimer)clearTimeout(spAutoCutTimer);
+  spAutoCutTimer=setTimeout(function(){cutAnim('spCut');},120);  /* 洗牌后进入切牌自动先切一次给玩家看 */
+}
+function spGoPick(){
+  spShowStep('pick');
+  spBuildFan();
+  spClearSlots();
+  spRenderCtl();
+}
+function spClearSlots(){
+  var slots=document.getElementById('spSlots');if(!slots)return;
+  var html='';
+  SP_POS.forEach(function(p){
+    /* 牌阵抽 3 张：左/中/右三个虚线牌位都保留 */
+    html+='<div class="sp-slot"><div class="sp-holder"><div class="sp-empty"></div></div><div class="sp-pos">'+p+'</div></div>';
+  });
+  slots.innerHTML=html;
+}
+function spBuildFan(){
+  var fan=document.getElementById('spFan');if(!fan)return;
+  spFanAng=0;spPicks=[];
+  var arr=(DECKS.full||DECKS.major||[]).slice();
+  for(var s=arr.length-1;s>0;s--){var r=Math.floor(Math.random()*(s+1));var t=arr[s];arr[s]=arr[r];arr[r]=t;}
+  spFanDeck=arr;
+  var n=arr.length,html='';
+  for(var i=0;i<n;i++){
+    var a=(i-(n-1)/2)*5;
+    html+='<div class="fc" data-a="'+a+'" data-i="'+i+'" style="z-index:'+i+'"><i class="fc-no">'+('0'+(i+1)).slice(-2)+'</i></div>';
+  }
+  fan.innerHTML=html;
+  fan.querySelectorAll('.fc').forEach(function(c){c.style.backgroundImage='url('+SP_BACK+')';});
+  var hint=document.getElementById('spHint');if(hint)hint.textContent='从下方选第 1 张 · 摆在左边';
+  spLayoutFan();
+}
+function spLayoutFan(){
+  var fan=document.getElementById('spFan');if(!fan)return;
+  var cards=fan.querySelectorAll('.fc');
+  var cx=(fan.clientWidth||400)/2,cy=190,R=165;
+  cards.forEach(function(c){
+    var a=parseFloat(c.getAttribute('data-a'))+spFanAng;
+    var x=cx+R*Math.sin(a*Math.PI/180);
+    var y=cy-R*Math.cos(a*Math.PI/180);
+    var rot=Math.max(-62,Math.min(62,a));
+    c.style.left=x.toFixed(1)+'px';c.style.top=y.toFixed(1)+'px';
+    c.style.transform='rotate('+rot.toFixed(1)+'deg)';
+    var no=c.querySelector('.fc-no');if(no)no.style.transform='rotate('+(-rot).toFixed(1)+'deg)';
+    c.style.zIndex=parseInt(c.getAttribute('data-i'),10)+1;   /* 按编号顺序叠放：后一张压住前一张，中间的牌不再整张露出 */
+    c.style.visibility=(Math.abs(a)>82?'hidden':'visible');
+  });
+}
+function spPickCard(el){
+  if(spStage!=='pick'||spPicks.length>=3||el.classList.contains('picked'))return;
+  var idx=parseInt(el.getAttribute('data-i'),10);
+  var card=spFanDeck[idx]||((DECKS.full||DECKS.major||[])[idx]);
+  if(!card)return;
+  var p={card:card,rev:Math.random()<0.5};
+  spPicks.push(p);
+  el.classList.add('picked');
+  spPlaceSlot(p,spPicks.length-1,el);   /* 选中的牌直接飞到上方对应牌位 */
+  var n=spPicks.length,hint=document.getElementById('spHint');
+  if(hint)hint.textContent=n<3?('已选 '+n+' 张 · 接下来摆在'+(n===1?'中间':'右边')):'三张就位 · 轻触牌背揭晓';
+  spRenderCtl();
+}
+function spPlaceSlot(p,i,srcEl){
+  var slots=document.getElementById('spSlots');if(!slots)return;
+  var holder=slots.querySelectorAll('.sp-holder')[i];if(!holder)return;
+  var flip=document.createElement('div');
+  flip.className='sp-flip';flip.setAttribute('data-i',i);
+  flip.innerHTML='<div class="sp-flip-inner">'+
+    '<div class="sp-face sp-back" style="background-image:url('+SP_BACK+')"></div>'+
+    '<div class="sp-face sp-front"></div></div>';
+  flip.onclick=function(){spRevealSlot(flip);};
+  holder.appendChild(flip);
+  var s=srcEl?srcEl.getBoundingClientRect():null,t=holder.getBoundingClientRect();
+  var dx=s?s.left+s.width/2-(t.left+t.width/2):0;
+  var dy=s?s.top+s.height/2-(t.top+t.height/2):0;
+  flip.style.transform='translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px) scale(.66) rotate(6deg)';
+  flip.style.opacity='0';
+  requestAnimationFrame(function(){
+    flip.style.opacity='1';
+    flip.style.transform='translate(0,0) scale(1) rotate(0deg)';
+  });
+}
+function spRevealSlot(el){
+  var inner=el.querySelector('.sp-flip-inner');
+  if(!inner||inner.classList.contains('flipped'))return;
+  var i=parseInt(el.getAttribute('data-i'),10),p=spPicks[i];if(!p)return;
+  var full=p.card,k=(DECKS.full||[]).indexOf(p.card);
+  if(k>=0&&DECKS_FULL.full&&DECKS_FULL.full[k])full=DECKS_FULL.full[k];
+  var front=el.querySelector('.sp-front');
+  if(front){front.style.backgroundImage='url('+full+')';front.classList.toggle('rev',p.rev);}
+  inner.classList.add('flipped');
+}
+function spRenderCtl(){
+  var ctl=document.getElementById('spCtl');if(!ctl)return;
+  var h='';
+  if(spSpread===3){
+    if(spStage==='shuffle')
+      h='<button type="button" onclick="spShuffle()">洗牌</button>'+
+        '<button type="button" class="pri" onclick="spGoCut()">切牌 ›</button>';
+    else if(spStage==='cut')
+      h='<button type="button" onclick="spCut()">切牌</button>'+
+        '<button type="button" class="pri" onclick="spGoPick()">选牌 ›</button>';
+    else if(spStage==='pick')
+      h='<button type="button" onclick="spStartShuffle()">‹ 重新洗牌</button>'+
+        (spPicks.length>=3?'<button type="button" class="pri" onclick="spFinish()">完成</button>':
+         '<button type="button" class="pri" onclick="spGoCut()">切牌</button>');
+    else h='<button type="button" class="pri" onclick="closeSpreadOv()">知道了</button>';
+  }else h='<button type="button" class="pri" onclick="closeSpreadOv()">知道了</button>';
+  ctl.innerHTML=h;
+}
+function spBindFanEvents(){
+  var fan=document.getElementById('spFan');if(!fan||fan._bound)return;fan._bound=true;
+  fan.addEventListener('pointerdown',function(e){
+    spDragging=true;spMoved=false;spStartX=e.clientX;spStartAng=spFanAng;
+    var el=e.target.closest?e.target.closest('.fc'):null;spDownEl=el;
+    fan.classList.add('drag');
+  });
+  fan.addEventListener('pointermove',function(e){
+    if(!spDragging)return;
+    var d=e.clientX-spStartX;
+    if(Math.abs(d)>6)spMoved=true;
+    spFanAng=Math.max(-195,Math.min(195,spStartAng+d*0.42));
+    spLayoutFan();
+  });
+  fan.addEventListener('pointerup',function(){
+    if(!spDragging)return;spDragging=false;fan.classList.remove('drag');
+    if(!spMoved&&spDownEl)spPickCard(spDownEl);
+    spDownEl=null;
+  });
+  fan.addEventListener('wheel',function(e){
+    e.preventDefault();
+    spFanAng=Math.max(-195,Math.min(195,spFanAng+(e.deltaY>0?8:-8)));
+    spLayoutFan();
+  },{passive:false});
+}
 var fortuneTimer=null,fortuneIdx=0;
 function setupTarotPlayer(){
   var arr=(DECKS_FULL.major&&DECKS_FULL.major.length)?DECKS_FULL.major:(DECKS.major||[]);  /* 轮播用完整牌面，标题带/边框都在 */
@@ -2120,8 +2531,11 @@ function setupTarotPlayer(){
     arr.concat(arr).forEach(function(s){html+='<img src="'+s+'" alt="">';});
     track.innerHTML=html;
   }
-  bindDraw('drawTarotBtn','tarotSide',DECKS.major);
-  bindDraw('drawLenoBtn','lenoSide',DECKS.leno);
+  var tbTarot=document.getElementById('drawTarotBtn');
+  if(tbTarot)tbTarot.addEventListener('click',openSpreadOv);   /* 塔罗牌 → 打开牌阵弹层（3张/5张/自由） */
+  var tarotSide=document.getElementById('tarotSide');
+  if(tarotSide)tarotSide.addEventListener('click',openSpreadOv);   /* 点左侧牌背也进牌阵 */
+  bindDraw('drawLenoBtn','lenoSide',DECKS.leno,DECKS_FULL.leno);   /* 雷诺曼仍是单张抽牌，显示完整牌面 */
   var tb=document.getElementById('drawTodayBtn');
   if(tb)tb.addEventListener('click',openFortuneOv);   /* 今日运势 → 打开抽牌弹层 */
   var fc=document.querySelector('.fortune-card');
@@ -2129,8 +2543,11 @@ function setupTarotPlayer(){
   var ov=document.getElementById('fortuneOv');
   if(ov)ov.addEventListener('click',function(e){if(e.target===this)closeFortuneOv();});
   bindFanEvents();
+  spBindFanEvents();
   var flip=document.getElementById('ftFlip');
   if(flip)flip.addEventListener('click',ftReveal);   /* 点牌背才翻面 */
+  var spOv=document.getElementById('spreadOv');
+  if(spOv)spOv.addEventListener('click',function(e){if(e.target===this)closeSpreadOv();});
 }
 window.addEventListener('load',function(){
   refreshGreet();
@@ -2141,7 +2558,7 @@ window.addEventListener('load',function(){
 });
 </script>
 <script>(function(){
-  var list=["assets/i_001.jpg","assets/i_002.png","assets/i_003.png","assets/i_004.png","assets/i_005.png","assets/i_006.png","assets/i_007.png","assets/i_008.png","assets/i_009.png","assets/i_010.png","assets/i_011.png","assets/i_012.jpg","assets/i_013.png","assets/i_014.png","assets/i_015.png","assets/i_016.png","assets/i_017.png","assets/i_018.png","assets/i_019.png","assets/i_020.png","assets/i_021.png","assets/i_022.png","assets/i_023.png","assets/i_024.png","assets/i_025.png","assets/i_026.png","assets/i_027.png","assets/i_028.png","assets/i_029.png","assets/i_030.png","assets/i_031.png","assets/i_032.png","assets/i_033.png","assets/i_034.png","assets/i_035.png","assets/i_036.png","assets/i_037.png","assets/i_038.png","assets/i_039.png","assets/i_040.png","assets/i_041.png","assets/i_042.png","assets/i_043.png","assets/i_044.png","assets/i_045.png","assets/i_046.png","assets/i_047.png","assets/i_048.png","assets/i_049.png","assets/i_050.png","assets/i_051.png","assets/i_052.png","assets/i_053.png","assets/i_054.png","assets/i_055.jpg","assets/i_056.jpg","assets/i_057.png","assets/i_058.png","assets/i_059.png","assets/i_060.png","assets/i_061.png","assets/i_062.png","assets/i_063.png","assets/i_064.png","assets/i_065.png","assets/i_066.png","assets/i_067.png","assets/i_068.png","assets/i_069.png","assets/i_070.png","assets/i_071.png","assets/i_072.png","assets/i_073.png","assets/i_074.png","assets/i_075.png","assets/i_076.jpg","assets/i_077.jpg","assets/i_078.jpg","assets/i_079.jpg","assets/i_080.png","assets/i_081.png","assets/i_082.jpg","assets/i_083.jpg","assets/i_084.jpg","assets/i_085.jpg","assets/i_086.jpg","assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg","assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg","assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg","assets/i_283.jpg","assets/i_284.jpg","assets/i_285.jpg","assets/i_286.jpg"],idx=0,BATCH=4;
+  var list=["assets/i_001.jpg","assets/i_002.png","assets/i_003.png","assets/i_004.png","assets/i_005.png","assets/i_006.png","assets/i_007.png","assets/i_008.png","assets/i_009.png","assets/i_010.png","assets/i_011.png","assets/i_012.jpg","assets/i_013.png","assets/i_014.png","assets/i_015.png","assets/i_016.png","assets/i_017.png","assets/i_018.png","assets/i_019.png","assets/i_020.png","assets/i_021.png","assets/i_022.png","assets/i_023.png","assets/i_024.png","assets/i_025.png","assets/i_026.png","assets/i_027.png","assets/i_028.png","assets/i_029.png","assets/i_030.png","assets/i_031.png","assets/i_032.png","assets/i_033.png","assets/i_034.png","assets/i_035.png","assets/i_036.png","assets/i_037.png","assets/i_038.png","assets/i_039.png","assets/i_040.png","assets/i_041.png","assets/i_042.png","assets/i_043.png","assets/i_044.png","assets/i_045.png","assets/i_046.png","assets/i_047.png","assets/i_048.png","assets/i_049.png","assets/i_050.png","assets/i_051.png","assets/i_052.png","assets/i_053.png","assets/i_054.png","assets/i_055.jpg","assets/i_056.jpg","assets/i_057.png","assets/i_058.png","assets/i_059.png","assets/i_060.png","assets/i_061.png","assets/i_062.png","assets/i_063.png","assets/i_064.png","assets/i_065.png","assets/i_066.png","assets/i_067.png","assets/i_068.png","assets/i_069.png","assets/i_070.png","assets/i_071.png","assets/i_072.png","assets/i_073.png","assets/i_074.png","assets/i_075.png","assets/i_076.jpg","assets/i_077.jpg","assets/i_078.jpg","assets/i_079.jpg","assets/i_080.png","assets/i_081.png","assets/i_082.jpg","assets/i_083.jpg","assets/i_084.jpg","assets/i_085.jpg","assets/i_086.jpg","assets/i_087.jpg","assets/i_088.jpg","assets/i_089.jpg","assets/i_090.jpg","assets/i_091.jpg","assets/i_092.jpg","assets/i_093.jpg","assets/i_094.jpg","assets/i_095.jpg","assets/i_096.jpg","assets/i_097.jpg","assets/i_098.jpg","assets/i_099.jpg","assets/i_100.jpg","assets/i_101.jpg","assets/i_102.jpg","assets/i_103.jpg","assets/i_104.jpg","assets/i_105.jpg","assets/i_106.jpg","assets/i_107.jpg","assets/i_108.jpg","assets/i_109.jpg","assets/i_110.jpg","assets/i_111.jpg","assets/i_112.jpg","assets/i_113.jpg","assets/i_114.jpg","assets/i_115.jpg","assets/i_116.jpg","assets/i_117.jpg","assets/i_118.jpg","assets/i_119.jpg","assets/i_120.jpg","assets/i_121.jpg","assets/i_122.jpg","assets/i_123.jpg","assets/i_124.jpg","assets/i_125.jpg","assets/i_126.jpg","assets/i_127.jpg","assets/i_128.jpg","assets/i_129.jpg","assets/i_130.jpg","assets/i_131.jpg","assets/i_132.jpg","assets/i_133.jpg","assets/i_134.jpg","assets/i_135.jpg","assets/i_136.jpg","assets/i_137.jpg","assets/i_138.jpg","assets/i_139.jpg","assets/i_140.jpg","assets/i_141.jpg","assets/i_142.jpg","assets/i_143.jpg","assets/i_144.jpg","assets/i_145.jpg","assets/i_146.jpg","assets/i_147.jpg","assets/i_148.jpg","assets/i_149.jpg","assets/i_150.jpg","assets/i_151.jpg","assets/i_152.jpg","assets/i_153.jpg","assets/i_154.jpg","assets/i_155.jpg","assets/i_156.jpg","assets/i_157.jpg","assets/i_158.jpg","assets/i_159.jpg","assets/i_160.jpg","assets/i_161.jpg","assets/i_162.jpg","assets/i_163.jpg","assets/i_164.jpg","assets/i_165.jpg","assets/i_166.jpg","assets/i_167.jpg","assets/i_168.jpg","assets/i_169.jpg","assets/i_170.jpg","assets/i_171.jpg","assets/i_172.jpg","assets/i_173.jpg","assets/i_174.jpg","assets/i_175.jpg","assets/i_176.jpg","assets/i_177.jpg","assets/i_178.jpg","assets/i_179.jpg","assets/i_180.jpg","assets/i_181.jpg","assets/i_182.jpg","assets/i_183.jpg","assets/i_184.jpg","assets/i_185.jpg","assets/i_186.jpg","assets/i_187.jpg","assets/i_188.jpg","assets/i_189.jpg","assets/i_190.jpg","assets/i_191.jpg","assets/i_192.jpg","assets/i_193.jpg","assets/i_194.jpg","assets/i_195.jpg","assets/i_196.jpg","assets/i_197.jpg","assets/i_198.jpg","assets/i_199.jpg","assets/i_200.jpg","assets/i_201.jpg","assets/i_202.jpg","assets/i_203.jpg","assets/i_204.jpg","assets/i_205.jpg","assets/i_206.jpg","assets/i_207.jpg","assets/i_208.jpg","assets/i_209.jpg","assets/i_210.jpg","assets/i_211.jpg","assets/i_212.jpg","assets/i_213.jpg","assets/i_214.jpg","assets/i_215.jpg","assets/i_216.jpg","assets/i_217.jpg","assets/i_218.jpg","assets/i_219.jpg","assets/i_220.jpg","assets/i_221.jpg","assets/i_222.jpg","assets/i_223.jpg","assets/i_224.jpg","assets/i_225.jpg","assets/i_226.jpg","assets/i_227.jpg","assets/i_228.jpg","assets/i_229.jpg","assets/i_230.jpg","assets/i_231.jpg","assets/i_232.jpg","assets/i_233.jpg","assets/i_234.jpg","assets/i_235.jpg","assets/i_236.jpg","assets/i_237.jpg","assets/i_238.jpg","assets/i_239.jpg","assets/i_240.jpg","assets/i_241.jpg","assets/i_242.jpg","assets/i_243.jpg","assets/i_244.jpg","assets/i_245.jpg","assets/i_246.jpg","assets/i_247.jpg","assets/i_248.jpg","assets/i_249.jpg","assets/i_250.jpg","assets/i_251.jpg","assets/i_252.jpg","assets/i_253.jpg","assets/i_254.jpg","assets/i_255.jpg","assets/i_256.jpg","assets/i_257.jpg","assets/i_258.jpg","assets/i_259.jpg","assets/i_260.jpg","assets/i_261.jpg","assets/i_262.jpg","assets/i_263.jpg","assets/i_264.jpg","assets/i_265.jpg","assets/i_266.jpg","assets/i_267.jpg","assets/i_268.jpg","assets/i_269.jpg","assets/i_270.jpg","assets/i_271.jpg","assets/i_272.jpg","assets/i_273.jpg","assets/i_274.jpg","assets/i_275.jpg","assets/i_276.jpg","assets/i_277.jpg","assets/i_278.jpg","assets/i_279.jpg","assets/i_280.jpg","assets/i_281.jpg","assets/i_282.jpg","assets/i_283.jpg","assets/i_284.jpg","assets/i_285.jpg","assets/i_286.jpg","assets/i_287.jpg","assets/i_288.jpg","assets/i_289.jpg","assets/i_290.jpg","assets/i_291.jpg","assets/i_292.jpg","assets/i_293.jpg","assets/i_294.jpg","assets/i_295.jpg","assets/i_296.jpg","assets/i_297.jpg","assets/i_298.jpg","assets/i_299.jpg","assets/i_300.jpg","assets/i_301.jpg","assets/i_302.jpg","assets/i_303.jpg","assets/i_304.jpg","assets/i_305.jpg","assets/i_306.jpg","assets/i_307.jpg","assets/i_308.jpg","assets/i_309.jpg","assets/i_310.jpg","assets/i_311.jpg","assets/i_312.jpg","assets/i_313.jpg","assets/i_314.jpg","assets/i_315.jpg","assets/i_316.jpg","assets/i_317.jpg","assets/i_318.jpg","assets/i_319.jpg","assets/i_320.jpg","assets/i_321.jpg","assets/i_322.jpg","assets/i_323.jpg","assets/i_324.jpg","assets/i_325.jpg","assets/i_326.jpg"],idx=0,BATCH=4;
   function run(){
     if(idx>=list.length)return;
     var grp=list.slice(idx,idx+BATCH),left=grp.length;
