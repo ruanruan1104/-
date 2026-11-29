@@ -817,8 +817,8 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
   <!-- ===== 主页：大图 + 开放式功能 + 拼贴大图 ===== -->
   <div class="screen on" id="s-home"><div class="paper-bg"></div><div class="scroll">
     <!-- 小雨伞印花融入底图 -->
-    <img class="umb-mark" src="assets/i_002.png" alt="">
-    <img class="home-bg-mark" src="assets/i_003.png" alt="">
+    <img class="umb-mark" src="assets/i_002.png" alt="" loading="lazy" decoding="async">
+    <img class="home-bg-mark" src="assets/i_003.png" alt="" loading="lazy" decoding="async">
 
     <div class="hd">
       <div class="hello"><b id="greet">早上好 用户</b></div>
@@ -826,7 +826,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
 
     <!-- 顶部大图：点一下换一张唱片，三张都会转 -->
     <div class="hero" onclick="nextDisc()">
-      <img class="vinyl" src="assets/i_004.png" alt="">
+      <img class="vinyl" src="assets/i_004.png" alt="" loading="lazy" decoding="async">
       <div class="hero-tag">MUSIC · 一起听歌</div>
       <div class="hero-title">今天循环的歌</div>
       <div class="hero-en"><span id="heroName">用户</span> · OUR SONG LIST</div>
@@ -850,18 +850,18 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       </div>
       <!-- 下排三个：邮箱、纪念日、相册 -->
       <div class="func-row three">
-        <div class="fi" onclick="toast('邮箱 · 我们的信件')"><div class="fipic"><img class="ico-mail" src="assets/i_006.png" alt=""></div>
+        <div class="fi" onclick="toast('邮箱 · 我们的信件')"><div class="fipic"><img class="ico-mail" src="assets/i_006.png" alt="" loading="lazy" decoding="async"></div>
           <b>邮箱</b><small>我们的信件</small><i class="sep"></i></div>
-        <div class="fi" onclick="openAnniv()"><div class="fipic"><img class="ico-anniv" src="assets/i_007.png" alt=""></div>
+        <div class="fi" onclick="openAnniv()"><div class="fipic"><img class="ico-anniv" src="assets/i_007.png" alt="" loading="lazy" decoding="async"></div>
           <b>纪念日</b><small id="annivHint">2 个临近</small><i class="sep"></i></div>
-        <div class="fi" onclick="toast('相册 · 我们的照片')"><div class="fipic"><img class="ico-folder" src="assets/i_008.png" alt=""></div>
+        <div class="fi" onclick="toast('相册 · 我们的照片')"><div class="fipic"><img class="ico-folder" src="assets/i_008.png" alt="" loading="lazy" decoding="async"></div>
           <b>相册</b><small>36 张照片</small></div>
       </div>
       <!-- 今日留言：点击先选标签，再写 -->
       <div class="memoline">
         <div class="hint">今日留言</div>
         <div class="memotag" onclick="openMemo()">
-          <img class="base" id="memobase" src="assets/i_009.png" alt="">
+          <img class="base" id="memobase" src="assets/i_009.png" alt="" loading="lazy" decoding="async">
           <span class="txt" id="memotxt">今天想说点什么… <span class="pen">✎</span></span>
         </div>
       </div>
@@ -876,31 +876,31 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
 
     <!-- 下方大图：灵感台 -->
     <div class="collage" onclick="toast('灵感台 · 打开灵感台')">
-      <img class="inspo-art" src="assets/i_010.png" alt="">
+      <img class="inspo-art" src="assets/i_010.png" alt="" loading="lazy" decoding="async">
       <div class="ct">灵感台</div>
     </div>
 
     <!-- 今日运势塔罗区（从我的页搬来，放在灵感台下方） -->
     <div class="me-tarot">
-      <img class="tarot-art" src="assets/i_011.png" alt="">
+      <img class="tarot-art" src="assets/i_011.png" alt="" loading="lazy" decoding="async">
       <div class="tarot-title"><span class="tt-en">tarot</span><span class="tt-dot">.</span><span class="tt-cn">塔罗</span></div>
       <div class="tarot-stage">
         <div class="tarot-player">
           <div class="fortune-row">
             <div class="fortune-col">
-              <img class="side-card" id="tarotSide" src="assets/i_005.png" alt="">
+              <img class="side-card" id="tarotSide" src="assets/i_005.png" alt="" loading="lazy" decoding="async">
               <button class="fortune-cap" type="button" id="drawTarotBtn">塔罗牌</button>
             </div>
             <div class="fortune-col">
               <div class="fortune-card"><div class="fc-inner" id="fcInner">
                 <img class="fc-face" id="fcFace" alt="">
-                <img class="fc-back" src="assets/i_005.png" alt="">
+                <img class="fc-back" src="assets/i_005.png" alt="" loading="lazy" decoding="async">
               </div></div>
               <button class="fortune-cap" type="button" id="drawTodayBtn">今日运势</button>
               <div class="fc-orient" id="fcOrient"></div>
             </div>
             <div class="fortune-col">
-              <img class="side-card" id="lenoSide" src="assets/i_012.jpg" alt="">
+              <img class="side-card" id="lenoSide" src="assets/i_012.jpg" alt="" loading="lazy" decoding="async">
               <button class="fortune-cap" type="button" id="drawLenoBtn">雷诺曼</button>
             </div>
           </div>
@@ -927,7 +927,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
         <div class="stamp"><span>09:17 · 一张字卡</span></div>
         <div class="row ta"><div class="avs">你</div><div class="bub">写下来的话，我会好好收着。</div></div>
         <div class="giftcard" onclick="openGiftCard(this)" data-gift="assets/i_013.png" data-boxclosed="assets/i_014.png" data-boxopened="assets/i_015.png" data-giftname="透明计算器" data-giver="用户" data-words="算一算，今天也有在想你。">
-          <img class="box-img" src="assets/i_014.png" alt="惊喜箱子">
+          <img class="box-img" src="assets/i_014.png" alt="惊喜箱子" loading="lazy" decoding="async">
           <div class="open-hint">拆开惊喜箱子 ✦</div>
         </div>
         <div class="row ta"><div class="avs">你</div><div class="bub">这个，我很喜欢。下次别乱花钱。</div></div>
@@ -954,7 +954,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
       <div class="shop-hero">
         <div class="hero-title">Gift</div>
         <div class="hero-marquee"><div class="hero-track">
-<img src="assets/i_016.png" alt="" style="height:70px"><img src="assets/i_017.png" alt="" style="height:130px"><img src="assets/i_018.png" alt="" style="height:105px"><img src="assets/i_019.png" alt="" style="height:95px"><img src="assets/i_020.png" alt="" style="height:55px"><img src="assets/i_021.png" alt="" style="height:70px"><img src="assets/i_022.png" alt="" style="height:80px"><img src="assets/i_023.png" alt="" style="height:115px"><img src="assets/i_024.png" alt="" style="height:80px"><img src="assets/i_025.png" alt="" style="height:90px"><img src="assets/i_026.png" alt="" style="height:60px"><img src="assets/i_027.png" alt="" style="height:50px"><img src="assets/i_016.png" alt="" style="height:70px"><img src="assets/i_017.png" alt="" style="height:130px"><img src="assets/i_018.png" alt="" style="height:105px"><img src="assets/i_019.png" alt="" style="height:95px"><img src="assets/i_020.png" alt="" style="height:55px"><img src="assets/i_021.png" alt="" style="height:70px"><img src="assets/i_022.png" alt="" style="height:80px"><img src="assets/i_023.png" alt="" style="height:115px"><img src="assets/i_024.png" alt="" style="height:80px"><img src="assets/i_025.png" alt="" style="height:90px"><img src="assets/i_026.png" alt="" style="height:60px"><img src="assets/i_027.png" alt="" style="height:50px">
+<img src="assets/i_016.png" alt="" style="height:70px" loading="lazy" decoding="async"><img src="assets/i_017.png" alt="" style="height:130px" loading="lazy" decoding="async"><img src="assets/i_018.png" alt="" style="height:105px" loading="lazy" decoding="async"><img src="assets/i_019.png" alt="" style="height:95px" loading="lazy" decoding="async"><img src="assets/i_020.png" alt="" style="height:55px" loading="lazy" decoding="async"><img src="assets/i_021.png" alt="" style="height:70px" loading="lazy" decoding="async"><img src="assets/i_022.png" alt="" style="height:80px" loading="lazy" decoding="async"><img src="assets/i_023.png" alt="" style="height:115px" loading="lazy" decoding="async"><img src="assets/i_024.png" alt="" style="height:80px" loading="lazy" decoding="async"><img src="assets/i_025.png" alt="" style="height:90px" loading="lazy" decoding="async"><img src="assets/i_026.png" alt="" style="height:60px" loading="lazy" decoding="async"><img src="assets/i_027.png" alt="" style="height:50px" loading="lazy" decoding="async"><img src="assets/i_016.png" alt="" style="height:70px" loading="lazy" decoding="async"><img src="assets/i_017.png" alt="" style="height:130px" loading="lazy" decoding="async"><img src="assets/i_018.png" alt="" style="height:105px" loading="lazy" decoding="async"><img src="assets/i_019.png" alt="" style="height:95px" loading="lazy" decoding="async"><img src="assets/i_020.png" alt="" style="height:55px" loading="lazy" decoding="async"><img src="assets/i_021.png" alt="" style="height:70px" loading="lazy" decoding="async"><img src="assets/i_022.png" alt="" style="height:80px" loading="lazy" decoding="async"><img src="assets/i_023.png" alt="" style="height:115px" loading="lazy" decoding="async"><img src="assets/i_024.png" alt="" style="height:80px" loading="lazy" decoding="async"><img src="assets/i_025.png" alt="" style="height:90px" loading="lazy" decoding="async"><img src="assets/i_026.png" alt="" style="height:60px" loading="lazy" decoding="async"><img src="assets/i_027.png" alt="" style="height:50px" loading="lazy" decoding="async">
         </div></div>
       </div>
       <span class="bal"><span class="orb"></span> 宇宙 1,280</span></div>
@@ -974,50 +974,50 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     </div>
     <div class="cat-scene wide-scene" id="catScene">
       <span class="cat-name" id="catName">全部 · ALL</span>
-      <img id="catArt" class="show wide" src="assets/i_028.png" alt="">
+      <img id="catArt" class="show wide" src="assets/i_028.png" alt="" loading="lazy" decoding="async">
       <div class="buy-scene" id="buyScene">
         <div class="tv-wrap"><div class="tv-slides" id="tvSlides"></div>
           <div class="tv-ads"><span class="ad-h">Sweet moments ♡</span><span class="ad-v ad-v-l">just for you</span><span class="ad-v ad-v-r">made with love</span></div>
-          <img class="tv-frame" src="assets/i_029.png" alt=""></div>
+          <img class="tv-frame" src="assets/i_029.png" alt="" loading="lazy" decoding="async"></div>
       </div>
     </div>
     <div class="shop-deco divider-mode">
-      <img class="shop-divider" src="assets/i_030.png" alt="">
+      <img class="shop-divider" src="assets/i_030.png" alt="" loading="lazy" decoding="async">
     </div>
     <div class="gifts" id="gifts">
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>兔子蛋糕</b></div><div class="gift-top"><img src="assets/i_031.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心形饼干</b></div><div class="gift-top"><img src="assets/i_032.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵麻薯</b></div><div class="gift-top"><img src="assets/i_033.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>珍珠奶茶</b></div><div class="gift-top"><img src="assets/i_034.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 80 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>草莓蛋糕</b></div><div class="gift-top"><img src="assets/i_035.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>草莓三明治</b></div><div class="gift-top"><img src="assets/i_036.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>蓝莓马卡龙</b></div><div class="gift-top"><img src="assets/i_037.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 75 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>鲜草莓</b></div><div class="gift-top"><img src="assets/i_038.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 40 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>蜜橘</b></div><div class="gift-top"><img src="assets/i_039.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 45 购买</button></div></div>
-      <div class="food-lineart" id="foodLineart"><img class="fl-art" src="assets/i_040.png" alt=""><img class="fl-divider" src="assets/i_030.png" alt=""><img class="fl-art" src="assets/i_041.png" alt=""></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小熊奶茶</b></div><div class="gift-top"><img src="assets/i_042.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 85 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>抹茶拿铁</b></div><div class="gift-top"><img src="assets/i_043.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 65 购买</button></div></div>
-      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小熊咖啡</b></div><div class="gift-top"><img src="assets/i_044.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="flower"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心意花束</b></div><div class="gift-top"><img src="assets/i_045.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 80 购买</button></div></div>
-      <div class="gift" data-cat="flower"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心动花瓣</b></div><div class="gift-top"><img src="assets/i_046.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 65 购买</button></div></div>
-      <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古相机</b></div><div class="gift-top"><img src="assets/i_047.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
-      <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小雨伞</b></div><div class="gift-top"><img src="assets/i_003.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
-      <div class="gift" data-cat="couple"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心形餐盘</b></div><div class="gift-top"><img src="assets/i_048.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>透明计算器</b></div><div class="gift-top"><img src="assets/i_013.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
-      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵纸巾盒</b></div><div class="gift-top"><img src="assets/i_049.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
-      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>波点唱片</b></div><div class="gift-top"><img src="assets/i_050.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
-      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>掌上游戏机</b></div><div class="gift-top"><img src="assets/i_051.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
-      <div class="gift" data-cat="medical"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>安心补给</b></div><div class="gift-top"><img src="assets/i_052.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="festival"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>软软小兔</b></div><div class="gift-top"><img src="assets/i_053.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 110 购买</button></div></div>
-      <div class="gift" data-cat="care"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>Self care 卡</b></div><div class="gift-top"><img src="assets/i_052.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
-      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>月面唱片</b></div><div class="gift-top"><img src="assets/i_054.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
-      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>星轨唱片</b></div><div class="gift-top"><img src="assets/i_055.jpg" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹单鞋</b></div><div class="gift-top"><img src="assets/i_056.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 150 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>琥珀墨镜</b></div><div class="gift-top"><img src="assets/i_057.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 130 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>碎花吊裙</b></div><div class="gift-top"><img src="assets/i_058.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 220 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古长靴</b></div><div class="gift-top"><img src="assets/i_059.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 260 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>毛绒小包</b></div><div class="gift-top"><img src="assets/i_060.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
-      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹头巾</b></div><div class="gift-top"><img src="assets/i_061.png" alt=""></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>兔子蛋糕</b></div><div class="gift-top"><img src="assets/i_031.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心形饼干</b></div><div class="gift-top"><img src="assets/i_032.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵麻薯</b></div><div class="gift-top"><img src="assets/i_033.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>珍珠奶茶</b></div><div class="gift-top"><img src="assets/i_034.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 80 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>草莓蛋糕</b></div><div class="gift-top"><img src="assets/i_035.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>草莓三明治</b></div><div class="gift-top"><img src="assets/i_036.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>蓝莓马卡龙</b></div><div class="gift-top"><img src="assets/i_037.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 75 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>鲜草莓</b></div><div class="gift-top"><img src="assets/i_038.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 40 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>蜜橘</b></div><div class="gift-top"><img src="assets/i_039.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 45 购买</button></div></div>
+      <div class="food-lineart" id="foodLineart"><img class="fl-art" src="assets/i_040.png" alt="" loading="lazy" decoding="async"><img class="fl-divider" src="assets/i_030.png" alt="" loading="lazy" decoding="async"><img class="fl-art" src="assets/i_041.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小熊奶茶</b></div><div class="gift-top"><img src="assets/i_042.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 85 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>抹茶拿铁</b></div><div class="gift-top"><img src="assets/i_043.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 65 购买</button></div></div>
+      <div class="gift" data-cat="food"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小熊咖啡</b></div><div class="gift-top"><img src="assets/i_044.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="flower"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心意花束</b></div><div class="gift-top"><img src="assets/i_045.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 80 购买</button></div></div>
+      <div class="gift" data-cat="flower"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心动花瓣</b></div><div class="gift-top"><img src="assets/i_046.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 65 购买</button></div></div>
+      <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古相机</b></div><div class="gift-top"><img src="assets/i_047.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
+      <div class="gift" data-cat="travel"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>小雨伞</b></div><div class="gift-top"><img src="assets/i_003.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 70 购买</button></div></div>
+      <div class="gift" data-cat="couple"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>心形餐盘</b></div><div class="gift-top"><img src="assets/i_048.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>透明计算器</b></div><div class="gift-top"><img src="assets/i_013.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 120 购买</button></div></div>
+      <div class="gift" data-cat="daily"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>云朵纸巾盒</b></div><div class="gift-top"><img src="assets/i_049.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 60 购买</button></div></div>
+      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>波点唱片</b></div><div class="gift-top"><img src="assets/i_050.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 200 购买</button></div></div>
+      <div class="gift" data-cat="fun"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>掌上游戏机</b></div><div class="gift-top"><img src="assets/i_051.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
+      <div class="gift" data-cat="medical"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>安心补给</b></div><div class="gift-top"><img src="assets/i_052.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="festival"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>软软小兔</b></div><div class="gift-top"><img src="assets/i_053.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 110 购买</button></div></div>
+      <div class="gift" data-cat="care"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>Self care 卡</b></div><div class="gift-top"><img src="assets/i_052.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
+      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>月面唱片</b></div><div class="gift-top"><img src="assets/i_054.jpg" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
+      <div class="gift" data-cat="cosmos"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>星轨唱片</b></div><div class="gift-top"><img src="assets/i_055.jpg" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 160 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹单鞋</b></div><div class="gift-top"><img src="assets/i_056.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 150 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>琥珀墨镜</b></div><div class="gift-top"><img src="assets/i_057.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 130 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>碎花吊裙</b></div><div class="gift-top"><img src="assets/i_058.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 220 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>复古长靴</b></div><div class="gift-top"><img src="assets/i_059.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 260 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>毛绒小包</b></div><div class="gift-top"><img src="assets/i_060.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 180 购买</button></div></div>
+      <div class="gift" data-cat="accessory"><div class="gift-head"><button class="likebtn" onclick="toggleLike(this)" title="喜欢">＋</button><b>格纹头巾</b></div><div class="gift-top"><img src="assets/i_061.png" alt="" loading="lazy" decoding="async"></div><div class="gift-btns"><button onclick="openGift(this)"><span class="orb"></span> 90 购买</button></div></div>
     </div>
   </div></div>
 
@@ -1069,18 +1069,18 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     <div class="pickwrap">
     <button class="pickarrow left" id="pickPrev" onclick="flipPick(-1)" aria-label="上一页" style="display:none">‹</button>
     <div class="pickrow" id="pickrow">
-      <div class="pick" data-t="assets/i_063.png" onclick="pickTag(this)"><img src="assets/i_063.png" alt=""></div>
-      <div class="pick" data-t="assets/i_064.png" onclick="pickTag(this)"><img src="assets/i_064.png" alt=""></div>
-      <div class="pick" data-t="assets/i_065.png" onclick="pickTag(this)"><img src="assets/i_065.png" alt=""></div>
-      <div class="pick" data-t="assets/i_066.png" onclick="pickTag(this)"><img src="assets/i_066.png" alt=""></div>
-      <div class="pick" data-t="assets/i_067.png" onclick="pickTag(this)"><img src="assets/i_067.png" alt=""></div>
-      <div class="pick" data-t="assets/i_068.png" onclick="pickTag(this)"><img src="assets/i_068.png" alt=""></div>
-      <div class="pick" data-t="assets/i_069.png" onclick="pickTag(this)"><img src="assets/i_069.png" alt=""></div>
-      <div class="pick" data-t="assets/i_070.png" onclick="pickTag(this)"><img src="assets/i_070.png" alt=""></div>
-      <div class="pick" data-t="assets/i_071.png" onclick="pickTag(this)"><img src="assets/i_071.png" alt=""></div>
-      <div class="pick" data-t="assets/i_072.png" onclick="pickTag(this)"><img src="assets/i_072.png" alt=""></div>
-      <div class="pick" data-t="assets/i_073.png" onclick="pickTag(this)"><img src="assets/i_073.png" alt=""></div>
-      <div class="pick" data-t="assets/i_074.png" onclick="pickTag(this)"><img src="assets/i_074.png" alt=""></div>
+      <div class="pick" data-t="assets/i_063.png" onclick="pickTag(this)"><img src="assets/i_063.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_064.png" onclick="pickTag(this)"><img src="assets/i_064.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_065.png" onclick="pickTag(this)"><img src="assets/i_065.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_066.png" onclick="pickTag(this)"><img src="assets/i_066.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_067.png" onclick="pickTag(this)"><img src="assets/i_067.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_068.png" onclick="pickTag(this)"><img src="assets/i_068.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_069.png" onclick="pickTag(this)"><img src="assets/i_069.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_070.png" onclick="pickTag(this)"><img src="assets/i_070.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_071.png" onclick="pickTag(this)"><img src="assets/i_071.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_072.png" onclick="pickTag(this)"><img src="assets/i_072.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_073.png" onclick="pickTag(this)"><img src="assets/i_073.png" alt="" loading="lazy" decoding="async"></div>
+      <div class="pick" data-t="assets/i_074.png" onclick="pickTag(this)"><img src="assets/i_074.png" alt="" loading="lazy" decoding="async"></div>
     </div>
     <button class="pickarrow right" id="pickNext" onclick="flipPick(1)" aria-label="下一页">›</button>
     </div>
@@ -1125,7 +1125,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
     </div>
     <div class="letter-panel" id="letterPanel">
       <button class="letter-back" onclick="closeWords()" aria-label="返回礼物">‹</button>
-      <img class="letter-bg" src="assets/i_075.jpg" alt="">
+      <img class="letter-bg" src="assets/i_075.jpg" alt="" loading="lazy" decoding="async">
       <img class="letter-gift" id="letterGift" src="" alt="">
       <div class="letter-clip"><div class="letter-text"><span id="letterText"></span></div></div>
       <div class="letter-scroll" id="letterScroll"><i id="letterScrollThumb"></i></div>
