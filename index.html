@@ -1733,6 +1733,9 @@ function goCollage(){go('home');setTimeout(function(){
   if(sc&&c)sc.scrollTop=Math.max(0,c.offsetTop-8);},80);}
 /* 音乐：点唱片轮换（三张都保持旋转动画） */
 var discs=['assets/i_004.png','assets/i_054.jpg','assets/i_055.jpg','assets/i_081.jpg','assets/i_082.jpg','assets/i_083.jpg','assets/i_084.jpg','assets/i_085.jpg'],discIdx=0;
+/* 后台预加载全部唱片：外置版若等点击才下载，每张线网上要 0.6~0.8s，切歌很慢。
+   提前 new Image 缓存，点切换时直接读缓存；保活引用防止对象被回收中断下载。单文件版本就内嵌，无影响。 */
+var _discPreload=[];discs.forEach(function(src){var im=new Image();im.src=src;_discPreload.push(im);});
 function nextDisc(){discIdx=(discIdx+1)%discs.length;
   document.querySelector('#s-home .vinyl').src=discs[discIdx];toast('已换一张唱片');}
 /* 问候语：按时间变化，名字跟随“我的”页设置 */
