@@ -277,7 +277,7 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .cal-grid-period .cell.pd-pred,.cal-grid-period .cell.pd-pred:hover{
   background:#D1DBDA;color:var(--ink2);border-radius:50%}
 .cal-grid-period .cell.today,.cal-grid-period .cell.today:hover,.cal-grid-period .cell.today.sel-day{
-  border:1px solid #8D8A85;border-radius:50%;background:#fff;color:var(--ink2)}
+  border:1px solid #8D8A85;border-radius:50%;background:transparent;color:var(--ink2)}
 /* 月经页选中日期直接显示实心灰圆（不是小点、不是虚线框，不串到日历页） */
 .cal-grid-period .cell.sel-day:not(.today){
   background:#8D8A85;color:#fff;border-radius:50%;font-weight:500}
@@ -288,7 +288,7 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .cal-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .cal-legend .lg-rec{background:#8D8A85}
 .cal-legend .lg-pred{background:#D1DBDA}
-.cal-legend .lg-today{background:#fff;border:1px solid #8D8A85}
+.cal-legend .lg-today{background:transparent;border:1px solid #8D8A85}
 /* 事件圆点/选中圆按类型着色：生日墨灰、纪念日浅灰、自定义类型按名称稳定取色 */
 .cal-grid .cell.ev::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:50%;background:var(--evc,var(--ink2))}
@@ -1105,8 +1105,9 @@ header p{font-size:11px;color:#9e968b;letter-spacing:1px;margin-top:8px;line-hei
 .photo-addbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 12px;white-space:nowrap;
   font-family:inherit;font-size:9px;letter-spacing:1px;color:var(--ink);cursor:pointer}
-/* 照片就地放大：和卡牌放大一样无遮罩、无 X，点图片以外任意处关闭 */
-#photoZoomOv{background:transparent;z-index:30}
+/* 照片就地放大：柔化背后网格避免杂乱（无 X，点图片以外任意处关闭） */
+#photoZoomOv{background:rgba(249,248,245,.86);z-index:30;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #photoZoomOv .box{position:relative;background:transparent;box-shadow:none;padding:0;width:min(90vw,410px)}
 #photoZoomOv .pzimg{display:block;width:auto;height:auto;max-width:100%;max-height:min(66vh,560px);
   margin:0 auto;object-fit:contain;border-radius:2px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.26))}
@@ -1547,7 +1548,7 @@ html.native #s-home .scroll{padding-bottom:calc(66px + env(safe-area-inset-botto
         <div class="fld"><label>类型</label><input id="evType" type="text" placeholder="自己写，如 纪念日 / 生日 / 百天"></div>
         <button class="save" onclick="evSave()">保存</button>
       </div>
-      <div class="cal-acts"><button class="done" style="flex:1" onclick="document.getElementById('calOv').classList.remove('on')">完成</button></div>
+      <!-- 日历页去掉「完成」按钮：关闭用右上 X 或点击弹层外；保存后表单自动收起 -->
     </div>
     <div id="calDayView" style="display:none">
       <div class="cal-hd">
@@ -4280,6 +4281,19 @@ function setupTarotPlayer(){
   bindStage('spDeck','spCut',spShuffle,spCut);
   bindStage('lnShuffle','lnCut',function(){lnDoShuffle();},lnReCut);
 }
+function restartTarotTrack(){
+  var track=document.getElementById('tmTrack');if(!track)return;
+  /* 手机 bfcache 恢复时 CSS 动画可能停在冻结帧：优先用 Web Animations API 真正 cancel+play，
+     旧内核回退到 inline animation 强制重排，避免只改 style 在合成器线程上不生效。 */
+  if(track.getAnimations){
+    var list=track.getAnimations();
+    if(list.length){
+      list.forEach(function(a){try{a.cancel();a.play();}catch(e){}});
+      return;
+    }
+  }
+  track.style.animation='none';void track.offsetWidth;track.style.animation='';
+}
 function restartTarotPlayer(){
   /* 浏览器返回/前进走 bfcache 恢复时，CSS 动画和定时器可能停在离开前的状态 → 强制重启两处轮播 */
   if(endMarqueeDrag)endMarqueeDrag();
@@ -4289,11 +4303,19 @@ function restartTarotPlayer(){
     fortuneIdx=0;face.src=arr[0];
     fortuneTimer=setInterval(function(){fortuneIdx=(fortuneIdx+1)%arr.length;face.src=arr[fortuneIdx];},2400);
   }
-  var track=document.getElementById('tmTrack'),layer=document.getElementById('tmDrag');
-  if(track){track.style.animation='none';void track.offsetWidth;track.style.animation='';}
+  var layer=document.getElementById('tmDrag');
   if(layer)layer.style.transform='translateX(0)';
+  /* 两帧后再重启动画：手机切回时页面可能还没可见，太早改样式会被浏览器优化掉 */
+  requestAnimationFrame(function(){requestAnimationFrame(restartTarotTrack);});
 }
-window.addEventListener('pageshow',function(e){if(e.persisted)setTimeout(restartTarotPlayer,0);});
+var lastTarotResume=0;
+function resumeTarotPlayer(){
+  var now=Date.now();if(now-lastTarotResume<800)return;   /* pageshow 与 visibilitychange 常同时来，避免重复重启 */
+  lastTarotResume=now;
+  requestAnimationFrame(function(){requestAnimationFrame(restartTarotPlayer);});
+}
+window.addEventListener('pageshow',function(e){if(e.persisted)resumeTarotPlayer();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)resumeTarotPlayer();});
 
 /* ===== 数据管理：统计 / 导出 / 导入 / 重置 =====
    留存数据两部分：① 已落 localStorage 的键；② 只在内存里的名字/头像/纪念日/月经/留言/唱片。
